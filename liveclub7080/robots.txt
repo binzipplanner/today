@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://binzipplanner.github.io/today/liveclub7080/sitemap.xml
