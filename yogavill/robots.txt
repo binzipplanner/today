@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://binzipplanner.github.io/today/yogavill/sitemap.xml
