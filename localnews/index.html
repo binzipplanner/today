@@ -47,14 +47,15 @@ h2{font-family:'Noto Serif KR',serif;font-size:clamp(26px,4vw,38px);margin:44px 
 .period{background:#F7F2E7;border-radius:8px;padding:8px 10px;font-weight:700}
 .src{font-size:12.5px!important;color:#7a857c!important}
 .btn{margin-top:auto;display:inline-block;background:#14352A;color:#FFE600;font-weight:900;text-decoration:none;border-radius:10px;padding:11px 16px;text-align:center}
-.boards{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:#FFFDF7;border:1px solid #e4dcc8;border-radius:18px;padding:26px}
-.board-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #14231D;padding-bottom:10px}
-.board-head h3{margin:0;font-family:'Noto Serif KR',serif;font-size:24px}
-.plus{width:30px;height:30px;border-radius:50%;background:#e8e8e8;display:grid;place-items:center;font-weight:900}
+.boards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;background:#FFFDF7;border:1px solid #e4dcc8;border-radius:18px;padding:26px}
+.board{min-width:0}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #14231D;padding-bottom:10px}
+.board-head h3{margin:0;font-family:'Noto Serif KR',serif;font-size:24px;white-space:nowrap}
+.plus{flex:none;width:30px;height:30px;border-radius:50%;background:#e8e8e8;display:grid;place-items:center;font-weight:900}
 .board ul{list-style:none;margin:0;padding:0}
 .board li a{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid #e4dcc8;text-decoration:none}
-.board li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board time{color:#7a857c;font-size:13px;white-space:nowrap}
+.board li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board time{flex:none;color:#7a857c;font-size:13px;white-space:nowrap;text-align:right}
 .promo,.intro{background:#14352A;color:#F7F2E7;border-radius:18px;padding:30px;margin-top:44px}
 .promo h2,.intro h2{margin-top:0;color:#FFE600}
 .promo a.cta{display:inline-block;background:#FFE600;color:#14231D;font-weight:900;border-radius:10px;padding:12px 18px;text-decoration:none;margin:8px 8px 0 0}
@@ -64,7 +65,7 @@ h2{font-family:'Noto Serif KR',serif;font-size:clamp(26px,4vw,38px);margin:44px 
 .intro-card div{padding:16px}.intro-card h3{margin:0 0 6px}.intro-card p{margin:0;color:#3d4a42;line-height:1.6;font-size:14.5px}
 footer{background:#14231D;color:#cfd8d1;padding:34px 20px;text-align:center;line-height:1.8}
 footer a{color:#FFE600}
-@media(max-width:720px){.boards{grid-template-columns:1fr}}
+@media(max-width:720px){.boards{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="top"><span>오늘의빈집연구소 · LOCAL NOTE</span><span>매일 로컬 소식 플랫폼</span></header>
 <section class="hero">
