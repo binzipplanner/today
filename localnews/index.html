@@ -28,7 +28,7 @@ h2{font-family:'Noto Serif KR',serif;font-size:clamp(26px,4vw,38px);margin:44px 
 .tab{border:1px solid #14352A;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit}
 .tab.on{background:#14352A;color:#FFE600}
 .controls input,.controls select{padding:10px 14px;border:1px solid #c9c2b2;border-radius:999px;font-family:inherit;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .card{background:#FFFDF7;border:1px solid #e4dcc8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .thumb{position:relative;aspect-ratio:16/10;background:#e8e2d2}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -58,193 +58,148 @@ h2{font-family:'Noto Serif KR',serif;font-size:clamp(26px,4vw,38px);margin:44px 
 .promo,.intro{background:#14352A;color:#F7F2E7;border-radius:18px;padding:30px;margin-top:44px}
 .promo h2,.intro h2{margin-top:0;color:#FFE600}
 .promo a.cta{display:inline-block;background:#FFE600;color:#14231D;font-weight:900;border-radius:10px;padding:12px 18px;text-decoration:none;margin:8px 8px 0 0}
-.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:18px}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
 .intro-card{background:#FFFDF7;color:#14231D;border-radius:16px;overflow:hidden;text-decoration:none}
 .intro-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .intro-card div{padding:16px}.intro-card h3{margin:0 0 6px}.intro-card p{margin:0;color:#3d4a42;line-height:1.6;font-size:14.5px}
 footer{background:#14231D;color:#cfd8d1;padding:34px 20px;text-align:center;line-height:1.8}
 footer a{color:#FFE600}
 @media(max-width:720px){.boards{grid-template-columns:1fr}}
-
-.tab,.controls input,.controls select{min-height:40px}
-.btn,.promo a.cta{min-height:44px}
-.board li a{min-height:48px;align-items:center}
-footer a{display:inline-block;padding:6px 2px}
-body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.apply-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.apply-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
-.apply-form .full{grid-column:1/-1}
-.apply-form input,.apply-form textarea{font:inherit;padding:11px 12px;border:1px solid #ffffff55;border-radius:10px;background:#FFFDF7;color:#14231D;min-height:44px}
-.apply-form textarea{min-height:84px;resize:vertical}
-.copy-btn{background:#D4AF5A;color:#14231D;font-weight:900;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-family:inherit;min-height:44px;margin:8px 8px 0 0}
-.copy-msg{font-weight:700;color:#FFE600;margin:10px 0 0}
-@media(max-width:720px){.apply-form{grid-template-columns:1fr}.boards{padding:20px}header.top{font-size:12.5px;padding:12px 14px}.hero-in{padding-top:96px}}
-
-header.top{flex-wrap:wrap;gap:2px 12px;max-width:100vw}
-header.top span{min-width:0}
-.controls input{flex:1 1 150px;min-width:0}
-.controls select{max-width:100%}
-.board li span{min-width:0;flex:1}
-.credit{max-width:calc(100% - 20px)}
-img,video{max-width:100%}
-@media(max-width:480px){header.top span:last-child{display:none}}
-
-.boards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.board,.card,.intro-card{min-width:0}
-.board li a{min-width:0}
-@media(max-width:720px){.boards{grid-template-columns:minmax(0,1fr)}}
-
-.apply-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.apply-form label{min-width:0}
-.apply-form input,.apply-form textarea{width:100%;min-width:0}
-@media(max-width:720px){.apply-form{grid-template-columns:minmax(0,1fr)}.promo,.intro{padding:22px}}
 </style></head><body>
 <header class="top"><span>오늘의빈집연구소 · LOCAL NOTE</span><span>매일 로컬 소식 플랫폼</span></header>
 <section class="hero">
-<video autoplay muted loop playsinline poster="https://binzipplanner.github.io/today/samcheonporest/assets/hero-poster.jpg" src="https://binzipplanner.github.io/today/samcheonporest/assets/hero.mp4"></video>
+<video autoplay muted loop playsinline poster="../samcheonporest/assets/hero-poster.jpg" src="../samcheonporest/assets/hero.mp4"></video>
 <div class="hero-in"><span class="pill">매일 오전 7:10 자동 갱신</span>
 <h1>매일 아침,<br><em>로컬 소식</em> 한눈에</h1>
 <p>도시재생종합정보체계부터 지자체 공고까지 한곳에서 확인하세요. 나비스·기업마당까지 매일 디깅해 도시재생·로컬크리에이터·창업지원·소상공인지원 소식을 D-day와 원문 링크로 정리합니다.</p>
-<div class="stats"><span>오늘의 소식 <b>17건</b></span><span>교육 <b>5건</b></span><span>공지 <b>4건</b></span><span>공모&amp;설문 <b>5건</b></span><span>2026-12-19 기준</span></div>
+<div class="stats"><span>오늘의 소식 <b>15건</b></span><span>교육 <b>6건</b></span><span>공지 <b>5건</b></span><span>공모&amp;설문 <b>5건</b></span><span>2026-12-20 기준</span></div>
 </div></section>
 <main>
 <h2>오늘의 소식</h2><p class="sub">분야를 골라 보거나 검색하세요. 마감 임박순 정렬도 됩니다.</p>
 <div class="controls"><button class="tab on" data-tab="전체">전체</button><button class="tab" data-tab="도시재생">도시재생</button><button class="tab" data-tab="로컬크리에이터">로컬크리에이터</button><button class="tab" data-tab="창업지원">창업지원</button><button class="tab" data-tab="소상공인지원">소상공인지원</button><input id="q" type="search" placeholder="검색어 입력">
 <select id="sort"><option value="default">기본순</option><option value="deadline">마감 임박순</option></select></div>
 <div class="grid" id="news"><article class="card" data-cat="도시재생" data-search="2027년 도시재생혁신지구 신규 공모 (국가시범지구 3곳) 국가시범지구 3곳을 새로 선정해 사업지당 국비 최대 250억 원과 도시계획·건축 규제 특례를 지원합니다. 폐마트·폐터미널 등 유휴시설 활용과 민간 참여를 우대합니다. 전국" data-dday="원문 확인">
-<div class="thumb poster" style="--poster:url(assets/card-01.jpg)"><img src="assets/card-01.jpg" alt="공식 포스터 · 맑은 낮 하늘과 바다가 보이는 제주 탑동 원도심의 거리, 상점 건물, 소나무, 보행자들과 유리 외관의 현대식 복합거점 건물이 펼쳐진 사진 배경 위에 &#x27;[혁신지구 선정] 제주 탑동, &#x27;26년 하반기 도시재생혁신지구 신규 선정&#x27;이라는 제목이 크게 적혀 있고, 하단에는 사업 규모 약 2,515억 원과 국비 250억 원 포함, 산업·문화·관광 복합거점 조성 등 주요 도입 시설을 안내하는 정보 박스가 있는 공식 홍보 포스터" loading="lazy"><span class="dday"></span><span class="credit">이미지 출처: 도시재생종합정보체계 공고 · 국토교통부 (정책브리핑 확인)</span></div>
+<div class="thumb poster" style="--poster:url(assets/card-01.jpg)"><img src="assets/card-01.jpg" alt="공식 포스터 · 해안가 원도심의 현대식 유리 건물들과 야외 공연장, 광장에 모인 사람들이 항공뷰로 보이며 하단에 &#x27;원도심에 새로운 활력을 도시재생 선정·지원·공모 추진&#x27; 문구와 국토교통부 로고가 적힌 공식 홍보 포스터이다." loading="lazy"><span class="dday"></span><span class="credit">이미지 출처: 도시재생종합정보체계 공고 · 국토교통부 (정책브리핑 확인)</span></div>
 <div class="body"><span class="cat">도시재생</span><h3>2027년 도시재생혁신지구 신규 공모 (국가시범지구 3곳)</h3><p>국가시범지구 3곳을 새로 선정해 사업지당 국비 최대 250억 원과 도시계획·건축 규제 특례를 지원합니다. 폐마트·폐터미널 등 유휴시설 활용과 민간 참여를 우대합니다.</p>
-<p class="meta">전국 · 지방자치단체</p><p class="period">2026.12.11 공고 · 2027년 5월 사업계획 접수 · 2027년 7월 선정</p><p class="src">출처: 도시재생종합정보체계 공고 · 국토교통부 (정책브리핑 확인)</p>
+<p class="meta">전국 · 지방자치단체</p><p class="period">2026.12.11 공고 · 2027년 5월 사업계획 접수 · 2027년 7월 선정 (국토교통부 보도자료)</p><p class="src">출처: 도시재생종합정보체계 공고 · 국토교통부 (정책브리핑 확인)</p>
 <a class="btn" href="https://www.korea.kr/multi/visualNewsView.do?newsId=148977755" target="_blank" rel="noopener">원문 보기 →</a></div></article>
 <article class="card" data-cat="도시재생" data-search="원도심 re:core 프로젝트 시범사업 공모 (총 7곳) 국토교통부·문화체육관광부 합동 공모로 4극3특 권역별 대표 원도심 7곳을 선정해 4년간 최대 364.8억 원(국비 최대 242.4억 원)을 지원합니다. 공실 상가를 활용한 상권 회복과 문화콘텐츠 결합이 핵심입니다. 전국" data-date="2026-12-22" data-stage="공고">
 <div class="thumb"><img src="assets/card-02.jpg" alt="공실 상가 골목이 문화공간으로 바뀌는 원도심 상권 거리" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
 <div class="body"><span class="cat">도시재생</span><h3>원도심 RE:CORE 프로젝트 시범사업 공모 (총 7곳)</h3><p>국토교통부·문화체육관광부 합동 공모로 4극3특 권역별 대표 원도심 7곳을 선정해 4년간 최대 364.8억 원(국비 최대 242.4억 원)을 지원합니다. 공실 상가를 활용한 상권 회복과 문화콘텐츠 결합이 핵심입니다.</p>
 <p class="meta">전국 · 지방자치단체</p><p class="period">2026.12.22 공고 · 2027.01.27~28 사업계획 접수 · 2027년 3월 선정</p><p class="src">출처: 도시재생종합정보체계 공고 · 국토교통부 (정책브리핑 확인)</p>
 <a class="btn" href="https://www.korea.kr/multi/visualNewsView.do?newsId=148977755" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="도시재생" data-search="대구 남구 이천동 &#x27;2,000배 행복마을&#x27; 주민주도형 도시재생 우수사례 대구 남구 이천동에서 역사·문화자원을 활용한 테마거리 조성과 주민주도형 도시재생이 추진됐다. 2014~2019년 총 135억 원을 들인 &#x27;2,000배 행복마을 사업&#x27;이 변화의 마중물이 됐다. 대구 남구" data-dday="원문 확인">
+<article class="card" data-cat="도시재생" data-search="대구광역시 남구 이천동 2,000배 행복마을 도시재생 우수사례 이천동의 역사와 문화자원을 활용한 테마거리 조성, 캠프 헨리 협력에 따른 미군부대 철조망 철거 등 주민이 직접 참여하는 주민주도형 도시재생 사례이다. 대구광역시 남구" data-dday="원문 확인">
 <div class="thumb"><img src="assets/card-03.jpg" alt="주민이 모인 테마거리·마을 골목" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">도시재생</span><h3>대구 남구 이천동 &#x27;2,000배 행복마을&#x27; 주민주도형 도시재생 우수사례</h3><p>대구 남구 이천동에서 역사·문화자원을 활용한 테마거리 조성과 주민주도형 도시재생이 추진됐다. 2014~2019년 총 135억 원을 들인 &#x27;2,000배 행복마을 사업&#x27;이 변화의 마중물이 됐다.</p>
-<p class="meta">대구 남구</p><p class="src">출처: 국가균형발전위원회 나비스</p>
+<div class="body"><span class="cat">도시재생</span><h3>대구광역시 남구 이천동 2,000배 행복마을 도시재생 우수사례</h3><p>이천동의 역사와 문화자원을 활용한 테마거리 조성, 캠프 헨리 협력에 따른 미군부대 철조망 철거 등 주민이 직접 참여하는 주민주도형 도시재생 사례이다.</p>
+<p class="meta">대구광역시 남구</p><p class="src">출처: 국가균형발전위원회 나비스</p>
 <a class="btn" href="https://www.nabis.go.kr/outstandRegionDetailView.do?menucd=190&amp;outstandNo=673&amp;appfileNo=14601" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="로컬크리에이터" data-search="나비스 지식큐레이션: 지역 배치에서 경로 설계로, 독일 로컬 창업 생태계의 정책적 시사점 국가균형발전위원회 나비스 지식큐레이션에 실린 중소벤처기업연구원 자료로, 독일 로컬 창업 생태계에서 지역 창업 정책의 경로 설계 시사점을 다룹니다. 전국" data-dday="원문 확인">
-<div class="thumb"><img src="assets/card-04.jpg" alt="유럽 소도시 창업 거리·로컬 상점" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">로컬크리에이터</span><h3>나비스 지식큐레이션: 지역 배치에서 경로 설계로, 독일 로컬 창업 생태계의 정책적 시사점</h3><p>국가균형발전위원회 나비스 지식큐레이션에 실린 중소벤처기업연구원 자료로, 독일 로컬 창업 생태계에서 지역 창업 정책의 경로 설계 시사점을 다룹니다.</p>
-<p class="meta">전국</p><p class="src">출처: 국가균형발전위원회 나비스</p>
-<a class="btn" href="https://www.nabis.go.kr/knowledgeCurationDetailView.do?comIdx=1856&amp;gbnCode=COM&amp;refCode=180&amp;businessType&amp;pageIndex=1&amp;menucd=449&amp;searchCondition=title&amp;searchKeyword" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="소상공인지원" data-search="2026년도 하동군 소상공인 육성자금 이차보전 지원사업 공고 소상공인 대출자금 이자지원으로 소상공인의 건전한 육성과 지역경제 활성화를 도모하는 사업으로, 융자규모는 45억원, 지원규모는 180,000천원입니다. 경남 하동" data-dday="상시">
-<div class="thumb"><img src="assets/card-05.jpg" alt="작은 가게 사장님이 은행·신용보증 상담을 받는 장면" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">소상공인지원</span><h3>2026년도 하동군 소상공인 육성자금 이차보전 지원사업 공고</h3><p>소상공인 대출자금 이자지원으로 소상공인의 건전한 육성과 지역경제 활성화를 도모하는 사업으로, 융자규모는 45억원, 지원규모는 180,000천원입니다.</p>
-<p class="meta">경남 하동 · 하동군에 사업자등록을 하고 경남신용보증재단의 신용보증서를 발급 받은 소상공인</p><p class="period">2026. 3. 4. ~ 예산소진시까지</p><p class="src">출처: 정부24</p>
-<a class="btn" href="https://m.gov.kr/portal/locgovNews/4661847?Mcode=11182&amp;pageIndex=2332&amp;hideurl=N" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="창업지원" data-search="2026년 하반기 창업보육센터 신규 사업자 모집 공고 중소벤처기업부가 공고번호 2026-680호로 2026년 하반기 창업보육센터 신규 사업자를 모집합니다. 전국" data-date="2026-12-28" data-stage="마감">
-<div class="thumb"><img src="assets/card-06.jpg" alt="창업보육센터 입주기업 사무공간·멘토링" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">창업지원</span><h3>2026년 하반기 창업보육센터 신규 사업자 모집 공고</h3><p>중소벤처기업부가 공고번호 2026-680호로 2026년 하반기 창업보육센터 신규 사업자를 모집합니다.</p>
+<article class="card" data-cat="로컬크리에이터" data-search="청년의 도전에 날개를, 지역에는 희망을, 2027년 청년마을 만들기 사업 공모 2027년 1월 중 공모를 시작해 신규 청년마을 10곳을 조성할 계획이며, 최종 선정된 청년단체에는 1개소당 3년간 매년 최대 2억 원씩 총 6억 원 이내의 사업비를 지원한다. 12월 21일 정부세종컨벤션센터에서 사업설명회를 개최한다. 전국" data-dday="원문 확인">
+<div class="thumb"><img src="assets/card-04.jpg" alt="청년들이 마을 빈집·공유공간에서 활동" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">로컬크리에이터</span><h3>청년의 도전에 날개를, 지역에는 희망을, 2027년 청년마을 만들기 사업 공모</h3><p>2027년 1월 중 공모를 시작해 신규 청년마을 10곳을 조성할 계획이며, 최종 선정된 청년단체에는 1개소당 3년간 매년 최대 2억 원씩 총 6억 원 이내의 사업비를 지원한다. 12월 21일 정부세종컨벤션센터에서 사업설명회를 개최한다.</p>
+<p class="meta">전국 · 청년마을 조성에 관심 있는 청년과 지방정부 담당자 등, 최종 선정 대상은 청년단체</p><p class="period">2027년 1월 중 공모 시작</p><p class="src">출처: 행정안전부</p>
+<a class="btn" href="https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&amp;nttId=131823" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-cat="로컬크리에이터" data-search="사회연대경제 청년 일경험 시범사업 참여 기업 추가 모집 안내 (재)경상남도투자경제진흥원이 도내 미취업 청년에게 사회연대경제 분야 일경험 기회를 제공하는 2026년 사회연대경제 청년 일경험사업 참여 기업을 추가(5차) 모집한다. 경남" data-dday="상시">
+<div class="thumb"><img src="assets/card-05.jpg" alt="협동조합·마을기업 작업장 청년 근무" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">로컬크리에이터</span><h3>사회연대경제 청년 일경험 시범사업 참여 기업 추가 모집 안내</h3><p>(재)경상남도투자경제진흥원이 도내 미취업 청년에게 사회연대경제 분야 일경험 기회를 제공하는 2026년 사회연대경제 청년 일경험사업 참여 기업을 추가(5차) 모집한다.</p>
+<p class="meta">경남 · 관내 마을기업, 협동조합, 사회연대경제 관련 비영리법인·단체</p><p class="period">2026. 10. 8. (목) ~ 참여 청년 충족 시까지</p><p class="src">출처: (재)경상남도투자경제진흥원</p>
+<a class="btn" href="https://m.gov.kr/portal/locgovNews/4877195?&amp;pageIndex=780&amp;hideurl=N" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-cat="로컬크리에이터" data-search="[경남] 2027년 마을기업 모집 공고 경상남도는 지역자원을 활용한 수익사업으로 지역문제를 해결하고 소득·일자리를 창출할 마을기업(예비, 신규, 재지정, 고도화)을 모집한다. 신규 5천만 원, 재지정 3천만 원, 고도화 2천만 원을 지원하며 예비 마을기업은 별도 지원이 없다. 경남" data-date="2026-12-30" data-stage="마감">
+<div class="thumb"><img src="assets/card-06.jpg" alt="협동조합·마을기업 작업장 청년 근무" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">로컬크리에이터</span><h3>[경남] 2027년 마을기업 모집 공고</h3><p>경상남도는 지역자원을 활용한 수익사업으로 지역문제를 해결하고 소득·일자리를 창출할 마을기업(예비, 신규, 재지정, 고도화)을 모집한다. 신규 5천만 원, 재지정 3천만 원, 고도화 2천만 원을 지원하며 예비 마을기업은 별도 지원이 없다.</p>
+<p class="meta">경남 · 공고일 기준 지역 내 소재 사업장을 기반으로 마을기업 지정(운영)요건을 모두 충족한 법인(예비는 마을·단체 포함)</p><p class="period">2026.12.16 ~ 2026.12.30</p><p class="src">출처: 기업마당 · 경상남도</p>
+<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128376" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-cat="창업지원" data-search="2026년 하반기 창업보육센터 신규 사업자 모집 공고 2026년 하반기 창업보육센터 신규 사업자를 모집한다. 신청기간은 2026-12-17부터 2026-12-28까지이다. 전국" data-date="2026-12-28" data-stage="마감">
+<div class="thumb"><img src="assets/card-07.jpg" alt="창업보육센터 입주기업 사무공간·멘토링" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">창업지원</span><h3>2026년 하반기 창업보육센터 신규 사업자 모집 공고</h3><p>2026년 하반기 창업보육센터 신규 사업자를 모집한다. 신청기간은 2026-12-17부터 2026-12-28까지이다.</p>
 <p class="meta">전국 · 창업보육센터 신규 사업자</p><p class="period">2026-12-17 ~ 2026-12-28</p><p class="src">출처: 중소벤처기업부</p>
 <a class="btn" href="https://mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&amp;bcIdx=1073403" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="창업지원" data-search="2027년 모두의 창업 프로젝트 멘토기관 모집공고 중소벤처기업부가 공고번호 제2026-678호로 2027년 모두의 창업 프로젝트 멘토기관을 모집합니다. 전국" data-date="2027-01-14" data-stage="마감">
-<div class="thumb"><img src="assets/card-07.jpg" alt="멘토와 청년 창업팀 상담" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">창업지원</span><h3>2027년 모두의 창업 프로젝트 멘토기관 모집공고</h3><p>중소벤처기업부가 공고번호 제2026-678호로 2027년 모두의 창업 프로젝트 멘토기관을 모집합니다.</p>
+<article class="card" data-cat="창업지원" data-search="2027년 모두의 창업 프로젝트 멘토기관 모집공고 2027년 모두의 창업 프로젝트 멘토기관을 모집한다. 신청기간은 2026-12-17부터 2027-01-14까지이다. 전국" data-date="2027-01-14" data-stage="마감">
+<div class="thumb"><img src="assets/card-08.jpg" alt="멘토와 청년 창업팀 상담" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">창업지원</span><h3>2027년 모두의 창업 프로젝트 멘토기관 모집공고</h3><p>2027년 모두의 창업 프로젝트 멘토기관을 모집한다. 신청기간은 2026-12-17부터 2027-01-14까지이다.</p>
 <p class="meta">전국 · 모두의 창업 프로젝트 멘토기관</p><p class="period">2026-12-17 ~ 2027-01-14</p><p class="src">출처: 중소벤처기업부</p>
 <a class="btn" href="https://mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&amp;bcIdx=1073396" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="창업지원" data-search="거제시 2027년 청년 창업농 맞춤형 지원사업 대상자 모집 공고 거제시가 2027년 청년 창업농 맞춤형 지원사업 대상자를 모집합니다. 신청 접수는 거제시농업기술센터 농식품유통과에서 받습니다. 경남 거제" data-date="2026-12-22" data-stage="마감">
-<div class="thumb"><img src="assets/card-08.jpg" alt="청년 농업인이 비닐하우스·밭에서 작물 재배" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">창업지원</span><h3>거제시 2027년 청년 창업농 맞춤형 지원사업 대상자 모집 공고</h3><p>거제시가 2027년 청년 창업농 맞춤형 지원사업 대상자를 모집합니다. 신청 접수는 거제시농업기술센터 농식품유통과에서 받습니다.</p>
-<p class="meta">경남 거제 · 관내 거주 청년농업인: 만 18세 이상 ~ 만 50세 미만</p><p class="period">2026.11.24 ~ 2026.12.22</p><p class="src">출처: 기업마당 · 거제시</p>
-<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128120" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="창업지원" data-search="청양군 청년창업공간 누구나가게 본점ㆍ정산점 a구역 창업도전자 모집 공고 청양군이 지역 청년의 창업 활성화를 위해 청년창업공간 누구나가게 본점·정산점 a구역 창업도전자를 모집합니다. 충남 청양" data-date="2026-12-24" data-stage="마감">
-<div class="thumb"><img src="assets/card-09.jpg" alt="청년이 운영하는 작은 팝업 가게 내부" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">창업지원</span><h3>청양군 청년창업공간 누구나가게 본점ㆍ정산점 A구역 창업도전자 모집 공고</h3><p>청양군이 지역 청년의 창업 활성화를 위해 청년창업공간 누구나가게 본점·정산점 A구역 창업도전자를 모집합니다.</p>
-<p class="meta">충남 청양 · 지역 청년 창업도전자</p><p class="period">2026.12.14 ~ 2026.12.24</p><p class="src">출처: 기업마당 · 청양군</p>
-<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128405" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="창업지원" data-search="2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고 울산광역시 남구가 예비·초기 청년 창업가에게 임차료, 컨설팅, 마케팅 등 맞춤형 지원을 제공하는 2027년 청년 창업점포 지원사업 참여자를 모집합니다. 울산 남구" data-date="2026-12-24" data-stage="마감">
-<div class="thumb"><img src="assets/card-10.jpg" alt="청년 사장님의 새 점포 개업 장면" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">창업지원</span><h3>2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고</h3><p>울산광역시 남구가 예비·초기 청년 창업가에게 임차료, 컨설팅, 마케팅 등 맞춤형 지원을 제공하는 2027년 청년 창업점포 지원사업 참여자를 모집합니다.</p>
-<p class="meta">울산 남구 · 19 ~ 39세 청년창업가</p><p class="period">2026.12.01 ~ 2026.12.24</p><p class="src">출처: 기업마당 · 울산광역시 남구</p>
-<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128224" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="창업지원" data-search="경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고 경주시가 원도심 활성화와 청년 일자리창출을 위해 한국수력원자력(주)와 함께하는 청년 新골든 창업특구 조성사업 예비 청년 참여자(팀)를 추가 모집합니다. 경북 경주" data-date="2026-12-31" data-stage="마감">
-<div class="thumb"><img src="assets/card-11.jpg" alt="원도심 청년 창업 거리·공유오피스" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">창업지원</span><h3>경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고</h3><p>경주시가 원도심 활성화와 청년 일자리창출을 위해 한국수력원자력(주)와 함께하는 청년 新골든 창업특구 조성사업 예비 청년 참여자(팀)를 추가 모집합니다.</p>
-<p class="meta">경북 경주 · 예비 청년 참여자(팀)</p><p class="period">2026.12.11 ~ 2026.12.31</p><p class="src">출처: 기업마당 · 경주시</p>
+<article class="card" data-cat="창업지원" data-search="2027년 창업중심대학 신규 주관기관 모집 공고 대학·청년·지역 창업 활성화를 위해 우수한 창업지원 역량을 보유한 창업중심대학 신규 주관기관을 모집한다. 신청은 k-startup 온라인 접수로 진행된다. 전국" data-date="2026-12-23" data-stage="마감">
+<div class="thumb"><img src="assets/card-09.jpg" alt="대학 창업 공간에서 창업팀 작업" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">창업지원</span><h3>2027년 창업중심대학 신규 주관기관 모집 공고</h3><p>대학·청년·지역 창업 활성화를 위해 우수한 창업지원 역량을 보유한 창업중심대학 신규 주관기관을 모집한다. 신청은 K-Startup 온라인 접수로 진행된다.</p>
+<p class="meta">전국 · 우수한 창업지원 역량을 보유한 창업중심대학 신규 주관기관</p><p class="period">2026.12.02 ~ 2026.12.23</p><p class="src">출처: 기업마당</p>
+<a class="btn" href="https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128233" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-cat="창업지원" data-search="[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고 지역 내 원도심 활성화와 청년 일자리창출을 위해 한국수력원자력(주)와 함께하는 경주시 新골든 창업특구 조성사업 6차년도 청년참여자(팀)를 추가 모집한다. 경북 경주" data-date="2026-12-31" data-stage="마감">
+<div class="thumb"><img src="assets/card-10.jpg" alt="원도심 청년 창업 거리·공유오피스" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">창업지원</span><h3>[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고</h3><p>지역 내 원도심 활성화와 청년 일자리창출을 위해 한국수력원자력(주)와 함께하는 경주시 新골든 창업특구 조성사업 6차년도 청년참여자(팀)를 추가 모집한다.</p>
+<p class="meta">경북 경주 · 예비 청년 참여자(팀)</p><p class="period">2026.12.11 ~ 2026.12.31</p><p class="src">출처: 기업마당</p>
 <a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128437" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="소상공인지원" data-search="소상공인 경영안정 바우처 지원사업 시행 수정 공고 소상공인의 경영부담 완화를 위한 소상공인 경영안정 바우처 지원사업의 수정 공고로, 접수 마감일이 2026년 12월 31일 18시까지로 변경되고 바우처 사용 기한은 2027년 2월 26일까지입니다. 전국" data-date="2026-12-31" data-stage="마감">
+<article class="card" data-cat="창업지원" data-search="[충남] 청양군 청년창업공간 누구나가게 본점ㆍ정산점 a구역 창업도전자 모집 공고 청양군에서는 지역 청년의 창업 활성화를 위해 청년창업공간 누구나가게 운영지원을 하고 있으며, 본점·정산점 a구역 창업도전자를 모집한다. 신청은 청양군청 자치행정과 인구청년팀 방문 접수로 진행된다. 충남 청양" data-date="2026-12-24" data-stage="마감">
+<div class="thumb"><img src="assets/card-11.jpg" alt="청년이 운영하는 작은 팝업 가게 내부" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">창업지원</span><h3>[충남] 청양군 청년창업공간 누구나가게 본점ㆍ정산점 A구역 창업도전자 모집 공고</h3><p>청양군에서는 지역 청년의 창업 활성화를 위해 청년창업공간 누구나가게 운영지원을 하고 있으며, 본점·정산점 A구역 창업도전자를 모집한다. 신청은 청양군청 자치행정과 인구청년팀 방문 접수로 진행된다.</p>
+<p class="meta">충남 청양 · 청년창업공간 누구나가게 창업도전자</p><p class="period">2026.12.14 ~ 2026.12.24</p><p class="src">출처: 기업마당</p>
+<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128405" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-cat="소상공인지원" data-search="소상공인 경영안정 바우처 지원사업 시행 수정 공고 소상공인의 경영부담 완화를 위한 바우처 지원사업 수정 공고로, 접수 마감일이 2026년 12월 31일 18시까지로 변경되고 바우처 사용 기한은 2027년 2월 26일까지로 변경됐다. 전국" data-date="2026-12-31" data-stage="마감">
 <div class="thumb"><img src="assets/card-12.jpg" alt="작은 가게 카운터에서 결제·제품 포장" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">소상공인지원</span><h3>소상공인 경영안정 바우처 지원사업 시행 수정 공고</h3><p>소상공인의 경영부담 완화를 위한 소상공인 경영안정 바우처 지원사업의 수정 공고로, 접수 마감일이 2026년 12월 31일 18시까지로 변경되고 바우처 사용 기한은 2027년 2월 26일까지입니다.</p>
-<p class="meta">전국 · 연 매출액 0원 초과 1억 400만원 미만이며 영업 중인 소상공인</p><p class="period">예산 소진시까지 (접수 마감 2026년 12월 31일 18시)</p><p class="src">출처: 기업마당</p>
+<div class="body"><span class="cat">소상공인지원</span><h3>소상공인 경영안정 바우처 지원사업 시행 수정 공고</h3><p>소상공인의 경영부담 완화를 위한 바우처 지원사업 수정 공고로, 접수 마감일이 2026년 12월 31일 18시까지로 변경되고 바우처 사용 기한은 2027년 2월 26일까지로 변경됐다.</p>
+<p class="meta">전국 · 연 매출액 0원 초과 1억 400만원 미만이며 영업 중인 소상공인</p><p class="period">예산 소진시까지 (접수 마감일 2026년 12월 31일(목) 18시까지)</p><p class="src">출처: 기업마당</p>
 <a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="소상공인지원" data-search="2026년 6차 콘텐츠 제작 지원사업 참여기업 모집 공고 소상공인의 온라인시장 진출 및 판로개척 지원을 위한 2026 콘텐츠 제작 지원사업 참여기업을 모집하며, 온라인으로 접수합니다. 전국" data-date="2026-12-23" data-stage="마감">
+<article class="card" data-cat="소상공인지원" data-search="2026년 6차 콘텐츠 제작 지원사업 참여기업 모집 공고 소상공인의 온라인시장 진출 및 판로개척 지원을 위한 2026 콘텐츠 제작 지원사업 참여기업을 모집하며, 판판대로를 통해 온라인으로 접수한다. 전국" data-date="2026-12-23" data-stage="마감">
 <div class="thumb"><img src="assets/card-13.jpg" alt="소상공인 제품 사진·영상 촬영 현장" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">소상공인지원</span><h3>2026년 6차 콘텐츠 제작 지원사업 참여기업 모집 공고</h3><p>소상공인의 온라인시장 진출 및 판로개척 지원을 위한 2026 콘텐츠 제작 지원사업 참여기업을 모집하며, 온라인으로 접수합니다.</p>
+<div class="body"><span class="cat">소상공인지원</span><h3>2026년 6차 콘텐츠 제작 지원사업 참여기업 모집 공고</h3><p>소상공인의 온라인시장 진출 및 판로개척 지원을 위한 2026 콘텐츠 제작 지원사업 참여기업을 모집하며, 판판대로를 통해 온라인으로 접수한다.</p>
 <p class="meta">전국 · 소상공인</p><p class="period">2026.12.09 ~ 2026.12.23</p><p class="src">출처: 기업마당</p>
 <a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128364" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="소상공인지원" data-search="금산군 2026년 소상공인 노후시설 개선 사업 공고 2026년 금산군 소상공인 노후시설 개선 사업 지방보조금 지원계획으로, 총 사업비의 50%를 업체당 최대 500만원까지 지원합니다. 충남 금산" data-date="2026-12-24" data-stage="마감">
+<article class="card" data-cat="소상공인지원" data-search="금산군 2026년 소상공인 노후시설 개선 사업 공고 2026년 금산군 소상공인 노후시설 개선 사업 지방보조금 지원계획 공고로, 총 사업비의 50%를 업체당 최대 500만원까지 지원한다. 충남 금산" data-date="2026-12-24" data-stage="마감">
 <div class="thumb"><img src="assets/card-14.jpg" alt="낡은 가게 시설 보수 공사 현장" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">소상공인지원</span><h3>금산군 2026년 소상공인 노후시설 개선 사업 공고</h3><p>2026년 금산군 소상공인 노후시설 개선 사업 지방보조금 지원계획으로, 총 사업비의 50%를 업체당 최대 500만원까지 지원합니다.</p>
+<div class="body"><span class="cat">소상공인지원</span><h3>금산군 2026년 소상공인 노후시설 개선 사업 공고</h3><p>2026년 금산군 소상공인 노후시설 개선 사업 지방보조금 지원계획 공고로, 총 사업비의 50%를 업체당 최대 500만원까지 지원한다.</p>
 <p class="meta">충남 금산 · 금산군 관내 소상공인</p><p class="period">2026.12.17 ~ 2026.12.24</p><p class="src">출처: 기업마당</p>
 <a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128459" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="소상공인지원" data-search="경남 2026년 소상공인 정책자금 운용계획 공고 경남 도내 소상공인의 경영 안정과 경쟁력 강화를 위해 소상공인 창업 및 경영안정에 필요한 시설·운전자금을 지원하는 2026년도 경상남도 소상공인 정책자금 운용계획입니다. 경남" data-dday="상시">
+<article class="card" data-cat="소상공인지원" data-search="2026년 소상공인 정책자금 운용계획 공고 경남 도내 소상공인의 경영 안정과 경쟁력 강화를 위해 창업 및 경영안정에 필요한 시설·운전자금을 지원하며, 경영안정자금과 창업·명절 특별자금 등 세부자금을 운영한다. 경남" data-dday="상시">
 <div class="thumb"><img src="assets/card-15.jpg" alt="소상공인 가게와 자금 상담" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">소상공인지원</span><h3>경남 2026년 소상공인 정책자금 운용계획 공고</h3><p>경남 도내 소상공인의 경영 안정과 경쟁력 강화를 위해 소상공인 창업 및 경영안정에 필요한 시설·운전자금을 지원하는 2026년도 경상남도 소상공인 정책자금 운용계획입니다.</p>
-<p class="meta">경남 · 경남 도내 소상공인</p><p class="period">예산 소진시까지</p><p class="src">출처: 기업마당</p>
-<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117526" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="로컬크리에이터" data-search="청년의 도전에 날개를, 지역에는 희망을, 2027년 청년마을 만들기 사업 공모 행정안전부는 2027년 1월 중 청년마을 만들기 사업 공모를 시작해 신규 청년마을 10곳을 조성할 계획이다. 최종 선정된 청년단체에는 1개소당 3년간 매년 최대 2억 원씩 총 6억 원 이내의 사업비를 지원한다. 전국" data-dday="원문 확인">
-<div class="thumb"><img src="assets/card-16.jpg" alt="청년들이 마을 빈집·공유공간에서 활동" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">로컬크리에이터</span><h3>청년의 도전에 날개를, 지역에는 희망을, 2027년 청년마을 만들기 사업 공모</h3><p>행정안전부는 2027년 1월 중 청년마을 만들기 사업 공모를 시작해 신규 청년마을 10곳을 조성할 계획이다. 최종 선정된 청년단체에는 1개소당 3년간 매년 최대 2억 원씩 총 6억 원 이내의 사업비를 지원한다.</p>
-<p class="meta">전국 · 청년단체</p><p class="period">2027년 1월 중 공모 시작</p><p class="src">출처: 행정안전부</p>
-<a class="btn" href="https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&amp;nttId=131823" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-cat="로컬크리에이터" data-search="사회연대경제 청년 일경험 시범사업 참여 기업 추가 모집 안내 (재)경상남도투자경제진흥원이 도내 미취업 청년에게 사회연대경제 분야 일경험 기회를 제공하기 위해 참여 기업을 추가 모집한다. 경남" data-dday="상시">
-<div class="thumb"><img src="assets/card-17.jpg" alt="협동조합·마을기업 작업장 청년 근무" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">로컬크리에이터</span><h3>사회연대경제 청년 일경험 시범사업 참여 기업 추가 모집 안내</h3><p>(재)경상남도투자경제진흥원이 도내 미취업 청년에게 사회연대경제 분야 일경험 기회를 제공하기 위해 참여 기업을 추가 모집한다.</p>
-<p class="meta">경남 · 관내 마을기업, 협동조합, 사회연대경제 관련 비영리법인·단체</p><p class="period">2026. 10. 8. ~ 참여 청년 충족 시까지</p><p class="src">출처: 정부24 · (재)경상남도투자경제진흥원</p>
-<a class="btn" href="https://m.gov.kr/portal/locgovNews/4877195?&amp;pageIndex=780&amp;hideurl=N" target="_blank" rel="noopener">원문 보기 →</a></div></article></div>
+<div class="body"><span class="cat">소상공인지원</span><h3>2026년 소상공인 정책자금 운용계획 공고</h3><p>경남 도내 소상공인의 경영 안정과 경쟁력 강화를 위해 창업 및 경영안정에 필요한 시설·운전자금을 지원하며, 경영안정자금과 창업·명절 특별자금 등 세부자금을 운영한다.</p>
+<p class="meta">경남 · 경남 도내에 소재하고 있는 「소상공인기본법」 제2조에 따른 소상공인</p><p class="period">예산 소진시까지</p><p class="src">출처: 기업마당</p>
+<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117526" target="_blank" rel="noopener">원문 보기 →</a></div></article></div>
 <p class="sub" id="empty" hidden>조건에 맞는 소식이 없습니다.</p>
 
 <h2>공지사항 · 공모&amp;설문</h2><p class="sub">나비스·국토교통부·지자체 게시판을 매일 확인합니다.</p>
-<div class="boards"><div class="board"><div class="board-head"><h3>공지사항</h3><span class="plus">+</span></div><ul><li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792535" target="_blank" rel="noopener"><span>도시재생 신규사업 선정부터 내년도 공모까지 지역의 변화 이어간다</span><time>2026-12-07</time></a></li><li><a href="https://m.gov.kr/portal/locgovNews/4867126?&amp;pageIndex=1633&amp;hideurl=N" target="_blank" rel="noopener"><span>2026년 빈집정비사업 공고</span><time>2026-09-23</time></a></li><li><a href="https://www.nabis.go.kr/noticeDetailView.do?menucd=195&amp;gbnCode=S22&amp;refCode=S221&amp;noticeNo=878&amp;appfileNo=22134" target="_blank" rel="noopener"><span>2026년 NABIS 브랜드 대국민 아이디어 공모전</span><time>2026-08-13</time></a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148959125" target="_blank" rel="noopener"><span>쇠퇴한 우리 지역, 살기 좋게 바꾼다…도시재생 신규사업 공모</span><time>2026-02-05</time></a></li></ul></div><div class="board"><div class="board-head"><h3>공모&amp;설문</h3><span class="plus">+</span></div><ul><li><a href="https://www.instagram.com/p/Dg9rQQNNUBc/" target="_blank" rel="noopener"><span>NABIS 유튜브 구독 인증 이벤트</span><time>2026-12-16</time></a></li><li><a href="https://www.epeople.go.kr/idea/4000/1AE-2612-0000344/detail.npaid" target="_blank" rel="noopener"><span>“안녕하세요. 사천시민입니다.” 12월 한줄 제안 이벤트(사천공항 발전방안)</span><time>2026-12-07</time></a></li><li><a href="https://www.instagram.com/p/DgcGgODn8lG/" target="_blank" rel="noopener"><span>NABIS 연말 감사 댓글 이벤트 ‘우리 동네 덕분에’</span><time>2026-12-02</time></a></li><li><a href="https://mvoting.seoul.go.kr/mvoting/voting/ourselves/selectPageListOurselves.do" target="_blank" rel="noopener"><span>광진구 자양전통시장(자양로15길) 진입로 일방통행 지정 의견 조사</span><time>2026-12-01</time></a></li><li><a href="https://www.gov.kr/portal/locgovNews/4897402?Mcode=11101&amp;pageIndex=1066&amp;hideurl=N" target="_blank" rel="noopener"><span>2026년 농어촌 빈집정비사업 2차 추가 모집공고</span><time>2026-11-06</time></a></li></ul></div></div>
+<div class="boards"><div class="board"><div class="board-head"><h3>공지사항</h3><span class="plus">+</span></div><ul><li><a href="https://m.korea.kr/multi/visualNewsView.do?newsId=148977755" target="_blank" rel="noopener"><span>원도심에 새로운 활력을…도시재생 선정·지원·공모 추진</span><time>2026-12-11</time></a></li><li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792535" target="_blank" rel="noopener"><span>도시재생 신규사업 선정부터 내년도 공모까지 지역의 변화 이어간다</span><time>2026-12-07</time></a></li><li><a href="https://www.gov.kr/portal/locgovNews/4897402?Mcode=11101&amp;pageIndex=1066&amp;hideurl=N" target="_blank" rel="noopener"><span>2026년 농어촌 빈집정비사업 2차 추가 모집공고</span><time>2026-11-06</time></a></li><li><a href="https://m.gov.kr/portal/locgovNews/4867126?&amp;pageIndex=1633&amp;hideurl=N" target="_blank" rel="noopener"><span>2026년 빈집정비사업 공고</span><time>2026-09-23</time></a></li><li><a href="https://www.nabis.go.kr/noticeDetailView.do?menucd=195&amp;gbnCode=S22&amp;refCode=S221&amp;noticeNo=878&amp;appfileNo=22134" target="_blank" rel="noopener"><span>2026년 NABIS 브랜드 대국민 아이디어 공모전</span><time>2026-08-13</time></a></li></ul></div><div class="board"><div class="board-head"><h3>공모&amp;설문</h3><span class="plus">+</span></div><ul><li><a href="https://www.instagram.com/p/Dg9rQQNNUBc/" target="_blank" rel="noopener"><span>NABIS 유튜브 구독 인증 이벤트</span><time>2026-12-16</time></a></li><li><a href="https://www.epeople.go.kr/idea/4000/1AE-2612-0000344/detail.npaid" target="_blank" rel="noopener"><span>“안녕하세요. 사천시민입니다.” 12월 한줄 제안 이벤트(사천공항 발전방안)</span><time>2026-12-07</time></a></li><li><a href="https://www.instagram.com/p/DgcGgODn8lG/" target="_blank" rel="noopener"><span>NABIS 연말 감사 댓글 이벤트 ‘우리 동네 덕분에’</span><time>2026-12-02</time></a></li><li><a href="https://mvoting.seoul.go.kr/mvoting/voting/ourselves/selectPageListOurselves.do" target="_blank" rel="noopener"><span>광진구 자양전통시장(자양로15길) 진입로 일방통행 지정 의견 조사</span><time>2026-12-01</time></a></li><li><a href="https://m.gov.kr/portal/locgovNews/4881573?Mcode=11182&amp;pageIndex=428&amp;hideurl=N" target="_blank" rel="noopener"><span>2026년 전주시 도시재생 앞금암 거북바우마을 유휴부지 아이디어 공모전(기간연장)</span><time>2026-10-16</time></a></li></ul></div></div>
 
 <h2>도시재생대학 · 교육</h2><p class="sub">지역 도시재생대학과 주민·상인·창업 교육을 따로 모았습니다.</p>
 <div class="grid"><article class="card" data-dday="원문 확인">
-<div class="thumb"><img src="assets/card-18.jpg" alt="주민자치센터 교양강좌 수업" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">교육</span><h3>2027년 1분기 대동면 주민자치센터 교양강좌 수강생 모집 공고</h3><p>경상남도 김해시 대동면 주민자치센터의 2027년 1분기 교양강좌 수강생 모집 공고이다.</p>
-<p class="meta">경남 김해 · 김해시 대동면 주민자치센터</p><p class="period">2027년 1분기</p>
+<div class="thumb"><img src="assets/card-16.jpg" alt="주민자치센터 교양강좌 수업" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">교육</span><h3>2027년 1분기 대동면 주민자치센터 교양강좌 수강생 모집</h3><p>경상남도 김해시 대동면 주민자치센터의 2027년 1분기 교양강좌 수강생 모집 공고이다.</p>
+<p class="meta">경남 김해 · 김해시 대동면 주민자치센터</p><p class="period">교육 2027년 1분기</p>
 <a class="btn" href="https://www.gov.kr/portal/locgovNews/4921589?hideurl=N" target="_blank" rel="noopener">원문 보기 →</a></div></article>
 <article class="card" data-date="2027-01-08" data-stage="마감">
-<div class="thumb"><img src="assets/card-19.jpg" alt="농산물 온라인 판매 촬영·디지털마케팅 실습" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">교육</span><h3>2027년 홍천 농산업 디지털마케팅 및 로컬크리에이터 육성교육</h3><p>디지털 플랫폼을 활용한 농산물 온라인 판로 확대와 지역 농업·농촌자원을 활용한 콘텐츠 제작인력 육성을 위해 2개 과정 40명을 모집한다.</p>
-<p class="meta">강원 홍천 · 홍천군농업기술센터 · 홍천군에 주소를 두고 있는 군민</p><p class="period">모집 2026-12-14 ~ 2027-01-08 · 교육 2027. 1. 20. ~ 4. 2.</p>
-<a class="btn" href="https://www.hongcheon.go.kr/www/selectBbsNttView.do?key=255&amp;bbsNo=1&amp;nttNo=147419&amp;searchCtgry&amp;searchCnd=all&amp;searchKrwd&amp;pageIndex=1" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-dday="원문 확인">
-<div class="thumb"><img src="assets/card-20.jpg" alt="상권 골목 가게 메뉴개발·컨설팅 현장" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">교육</span><h3>광명시 2026년 상권친화형 도시조성 지원사업 소상공인 분야 변경 공고</h3><p>핵점포 육성사업, 메뉴개발 지원사업, 장인대학 2기의 맞춤형 이론·실습 교육과 컨설팅, 찾아가는 온라인 마케팅을 지원한다.</p>
-<p class="meta">경기 광명 · 광명시청 일자리경제과·광명시자영업지원센터 · 광명시 관내 소상공인, 예비창업자 등</p>
-<a class="btn" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128395" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<div class="thumb"><img src="assets/card-17.jpg" alt="농산물 온라인 판매 촬영·디지털마케팅 실습" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">교육</span><h3>2027년 홍천 농산업 디지털마케팅 및 로컬크리에이터 육성교육</h3><p>디지털 플랫폼 활용을 통한 농산물 온라인 판로 확대와 지역 농업·농촌자원을 활용한 콘텐츠 제작인력 육성을 위해 2개 과정 40명을 모집한다. 로컬크리에이터 과정은 농업·농촌자원을 활용한 AI 콘텐츠 기획 및 숏폼 영상 제작·편집을 다룬다.</p>
+<p class="meta">강원 홍천 · 홍천군농업기술센터 · 공고일 현재 홍천군에 주소를 두고 있는 자로서 디지털마케팅 및 콘텐츠 제작에 관심이 있는 군민</p><p class="period">모집 2026.12.14 ~ 2027.01.08 · 교육 디지털마케팅 2027. 1. 22.~4. 2.(10회 40시간), 로컬크리에이터 2027. 1. 20.~3. 24.(10회 40시간)</p>
+<a class="btn" href="https://www.hongcheon.go.kr/www/selectBbsNttView.do?key=255&amp;bbsNo=1&amp;nttNo=147419" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-date="2027-01-05" data-stage="마감">
+<div class="thumb"><img src="assets/card-18.jpg" alt="대학 창업 공간에서 창업팀 작업" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">교육</span><h3>[대전] 2026년 우송대학교 AI 활용 LOCAL 창업교육</h3><p>AI를 활용해 웹·앱 서비스를 직접 만들어 볼 예비창업자·초기창업자 및 소상공인을 모집한다. 고객경험(CX) 기반 웹페이지 기획부터 UI 설계, AI 활용 서비스 구현, 데이터 연결 및 배포까지 실습 중심 교육을 진행한다.</p>
+<p class="meta">대전 · 우송대학교 창업지원단 · 예비창업자·초기창업자 및 소상공인</p><p class="period">모집 ~2027.01.05 · 교육 2026-12-19 ~ 2027-01-09</p>
+<a class="btn" href="https://www.bizinfo.go.kr/sie/siea/selectSIEA430Detail.do?eventInfoId=EVEN_000000000069955" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-date="2026-12-20" data-stage="마감">
+<div class="thumb"><img src="assets/card-19.jpg" alt="대학 창업 공간에서 창업팀 작업" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
+<div class="body"><span class="cat">교육</span><h3>2026 CNU 군산 로컬 창업 원정대</h3><p>군산 원도심의 창업 현장을 직접 경험하고 대전에서 실행할 로컬창업 아이디어를 구체화하는 2박 3일 현장 실습 프로그램이다. 군산 로컬창업가 특강, 고객 인터뷰와 현장 관찰, 팀별 멘토링과 발표를 진행한다.</p>
+<p class="meta">대전·군산 · 충남대학교 미래창업원 창업교육센터 · 로컬창업에 관심 있는 충남대학교 재·휴학생</p><p class="period">모집 ~2026.12.20 · 교육 2027. 1. 4.(월) ~ 1. 6.(수), 2박 3일 · 군산 에이본호텔 및 군산 원도심</p>
+<a class="btn" href="https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0709&amp;mode=V&amp;no=2516752&amp;upr_ntt_no=2516752&amp;site_dvs_cd=kr&amp;menu_dvs_cd=0709" target="_blank" rel="noopener">원문 보기 →</a></div></article>
+<article class="card" data-date="2027-01-08" data-stage="마감">
+<div class="thumb poster" style="--poster:url(assets/card-20.jpg)"><img src="assets/card-20.jpg" alt="공식 포스터 · 짙은 녹색 집 모양 배경에 &#x27;제98기(2027년 1월~4월) 군포시평생학습원 당당캠퍼스 수강생모집&#x27; 제목이 크게 적힌 공식 포스터로, 교육기간과 군포시민 인터넷 우선접수·일반접수 일정이 안내되어 있고 오른쪽에는 책상 위 노트북·책·식물과 선반에 누운 고양이 일러스트가 있다." loading="lazy"><span class="dday"></span><span class="credit">이미지 출처: 지역상담소 (ggc.go.kr)</span></div>
+<div class="body"><span class="cat">교육</span><h3>군포시평생학습원 제98기(2027.1~4월) 정규강좌 ‘당당캠퍼스’ 수강생 모집</h3><p>평생학습 프로그램 124개 강좌(대면교육)의 수강생을 모집한다. 군포시민 인터넷 우선접수 후 일반접수를 진행한다.</p>
+<p class="meta">경기 군포 · (재)군포문화재단 군포시평생학습원 · 군포시민 및 관외 시민 (군포시민 우선접수)</p><p class="period">모집 2026.12.17 ~ 2027.01.08 · 교육 2027년 1~4월 (제98기) · 대면교육</p>
+<a class="btn" href="https://www.ggc.go.kr/site/regional/board/gunpo/19634" target="_blank" rel="noopener">원문 보기 →</a></div></article>
 <article class="card" data-date="2026-12-27" data-stage="마감">
 <div class="thumb"><img src="assets/card-21.jpg" alt="신중년 수강생 평생학습 강좌" loading="lazy"><span class="dday"></span><span class="credit">AI 제작 이미지</span></div>
-<div class="body"><span class="cat">교육</span><h3>2027년 1학기 금정구평생학습관·신중년더채움학습관 프로그램 수강생 모집</h3><p>우선접수는 2026. 12. 21.부터 12. 22.까지, 일반접수는 12. 23.부터 12. 27.까지 선착순으로 진행된다.</p>
-<p class="meta">부산 금정 · 금정구평생학습관·신중년더채움학습관</p><p class="period">모집 2026-12-21 ~ 2026-12-27 · 2027년 1학기 · 무료(교재·재료비 본인부담)</p>
-<a class="btn" href="https://www.geumjeong.go.kr/board/view.geumj?boardId=BBS_0000223&amp;menuCd=DOM_000000805001000000&amp;dataSid=985337" target="_blank" rel="noopener">원문 보기 →</a></div></article>
-<article class="card" data-date="2027-01-08" data-stage="마감">
-<div class="thumb poster" style="--poster:url(assets/card-22.jpg)"><img src="assets/card-22.jpg" alt="공식 포스터 · 녹색 집 모양 배경에 &#x27;제98기 (2027년 1월~4월) 군포시평생학습원 당당캠퍼스 수강생모집&#x27; 제목이 크게 적히고 교육기간과 군포시민 우선접수·일반접수 일정이 안내되며, 오른쪽 분홍색 책상 일러스트에 노트북, 책, 커피잔, 화분과 선반 위 고양이가 그려진 군포문화재단 군포시평생학습원 공식 모집 포스터" loading="lazy"><span class="dday"></span><span class="credit">이미지 출처: 군포문화재단</span></div>
-<div class="body"><span class="cat">교육</span><h3>군포시평생학습원 제98기(2027.1~4월) 정규강좌 ‘당당캠퍼스’ 수강생 모집</h3><p>평생학습 프로그램 124개 강좌를 대면교육으로 운영하며 일반접수는 2026. 12. 18.부터 2027. 1. 8.까지이다.</p>
-<p class="meta">경기 군포 · (재)군포문화재단 군포시평생학습원 · 군포시민 우선접수</p><p class="period">모집 2026-12-17 ~ 2027-01-08 · 2027.1~4월 (제98기)</p>
-<a class="btn" href="https://www.ggc.go.kr/site/regional/board/gunpo/19634" target="_blank" rel="noopener">원문 보기 →</a></div></article></div>
+<div class="body"><span class="cat">교육</span><h3>2027년 1학기 금정구평생학습관·신중년더채움학습관 프로그램 수강생 모집</h3><p>2027년 1학기 프로그램 수강생을 우선접수와 일반접수(선착순 마감)로 모집한다. 수강료는 무료이며 교재비 및 재료비는 본인부담이다.</p>
+<p class="meta">부산 금정 · 금정구평생학습관·신중년더채움학습관 · 금정구평생학습관: 금정구민 우선 / 신중년더채움학습관: 45세 이상 금정구민(1982년 이전 출생)</p><p class="period">모집 2026.12.21 ~ 2026.12.27 · 교육 2027년 1학기 · 수강료 무료</p>
+<a class="btn" href="https://www.geumjeong.go.kr/board/view.geumj?boardId=BBS_0000223&amp;menuCd=DOM_000000805001000000&amp;dataSid=985337" target="_blank" rel="noopener">원문 보기 →</a></div></article></div>
 
 <section class="promo"><h2>우리 가게 소식도 올릴 수 있어요</h2>
 <p>지역 업체·단체·기관의 홍보물을 신청하시면 검토 후 이 페이지에 게시합니다. 신청 문구를 만들어 카카오톡이나 전화로 보내 주세요. 연락처는 공개되지 않습니다.</p>
-<form class="apply-form" id="applyForm">
-<label>업체·단체명<input id="fName" type="text" placeholder="예: ○○카페" autocomplete="organization"></label>
-<label>담당자 연락처 (비공개)<input id="fContact" type="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
-<label class="full">홍보 내용<textarea id="fBody" placeholder="행사·모집·신메뉴 등 알리고 싶은 내용을 적어 주세요"></textarea></label>
-<label class="full">링크 (선택)<input id="fLink" type="url" placeholder="https://"></label>
-</form>
-<button class="copy-btn" type="button" id="copyBtn">신청 문구 복사하기</button>
 <a class="cta" href="https://open.kakao.com/o/sG8QoEug" target="_blank" rel="noopener">카카오톡으로 신청하기</a>
-<a class="cta" href="tel:050713115072">전화 0507-1311-5072</a><p class="copy-msg" id="copyMsg" role="status"></p></section>
+<a class="cta" href="tel:050713115072">전화 0507-1311-5072</a></section>
 
 <section class="intro"><h2>로컬의 내일을 매일 정리합니다</h2>
 <div class="intro-grid">
-<a class="intro-card" href="https://binzipplanner.github.io/today/samcheonporest/" target="_blank" rel="noopener"><img src="https://binzipplanner.github.io/today/samcheonporest/assets/space-wide.jpg" alt="삼천포레스트"><div><h3>삼천포레스트</h3><p>항구의 노을 아래 사람이 모이고 가게가 배우는 로컬문화공간. 소상공인 마케팅 실전 교육, 로컬크리에이터 양성, 커뮤니티 모임·공간 대관. 사천시 노산공원길 16 3층, 매일 10:00–18:00.</p></div></a>
-<a class="intro-card" href="https://binzipplanner.github.io/today/aitutor/" target="_blank" rel="noopener"><img src="https://binzipplanner.github.io/today/samcheonporest/assets/portrait.jpg" alt="최광운 강사"><div><h3>최광운 강사 · 오늘의AI 강사</h3><p>대한민국 1호 로컬큐레이터 최광운. AI교육·빈집·도시재생·골목형상점가·창업 강의. 골목형상점가 교육 강사, 전) 국토교통부 장관 제1기 청년자문위원 (도시재생, 국가균형발전 부분).</p></div></a>
-<a class="intro-card" href="http://www.binziplab.co.kr/" target="_blank" rel="noopener"><img src="https://binzipplanner.github.io/today/samcheonporest/assets/space-books.jpg" alt="오늘의빈집연구소"><div><h3>오늘의빈집연구소</h3><p>빈집·유휴공간 진단부터 사람들이 찾아오는 공간으로의 전환까지. 빈집플래너 자격과정, 공간·상권 컨설팅, 로컬 창업 교육.</p></div></a>
+<a class="intro-card" href="https://binzipplanner.github.io/today/samcheonporest/" target="_blank" rel="noopener"><img src="../samcheonporest/assets/space-wide.jpg" alt="삼천포레스트"><div><h3>삼천포레스트</h3><p>항구의 노을 아래 사람이 모이고 가게가 배우는 로컬문화공간. 소상공인 마케팅 실전 교육, 로컬크리에이터 양성, 커뮤니티 모임·공간 대관. 사천시 노산공원길 16 3층, 매일 10:00–18:00.</p></div></a>
+<a class="intro-card" href="https://binzipplanner.github.io/today/aitutor/" target="_blank" rel="noopener"><img src="../samcheonporest/assets/portrait.jpg" alt="최광운 강사"><div><h3>최광운 강사 · 오늘의AI 강사</h3><p>대한민국 1호 로컬큐레이터 최광운. AI교육·빈집·도시재생·골목형상점가·창업 강의. 골목형상점가 교육 강사, 전) 국토교통부 장관 제1기 청년자문위원 (도시재생, 국가균형발전 부분).</p></div></a>
+<a class="intro-card" href="http://www.binziplab.co.kr/" target="_blank" rel="noopener"><img src="../samcheonporest/assets/space-books.jpg" alt="오늘의빈집연구소"><div><h3>오늘의빈집연구소</h3><p>빈집·유휴공간 진단부터 사람들이 찾아오는 공간으로의 전환까지. 빈집플래너 자격과정, 공간·상권 컨설팅, 로컬 창업 교육.</p></div></a>
 </div></section>
 </main>
 <footer>오늘의빈집연구소 · 최광운 로컬큐레이터<br>
@@ -259,7 +214,6 @@ if(c.dataset.dday){b.textContent=c.dataset.dday;return}
 const d=new Date(c.dataset.date+'T00:00:00');const diff=Math.round((d-today)/864e5);
 b.textContent=diff<0?'마감':(diff===0?'D-DAY':'D-'+diff)+(c.dataset.stage&&c.dataset.stage!=='마감'?' '+c.dataset.stage:'');
 if(diff>=0&&diff<=7)b.classList.add('urgent');c.dataset.diff=diff;});
-document.querySelectorAll('.card .thumb img').forEach(function(im){var h=im.closest('.card').querySelector('h3');if(h)im.alt=h.textContent;});
 const grid=document.getElementById('news'),cards=[...grid.children];
 let tab='전체';
 function apply(){const q=document.getElementById('q').value.trim().toLowerCase();let vis=0;
@@ -268,17 +222,4 @@ document.getElementById('empty').hidden=vis>0;
 if(document.getElementById('sort').value==='deadline'){[...cards].sort((a,b)=>(a.dataset.diff??9999)-(b.dataset.diff??9999)).forEach(c=>grid.appendChild(c))}}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');tab=t.dataset.tab;apply()});
 document.getElementById('q').oninput=apply;document.getElementById('sort').onchange=apply;
-</script><script>
-document.getElementById('copyBtn').addEventListener('click',async function(){
-var name=document.getElementById('fName').value.trim();
-var contact=document.getElementById('fContact').value.trim();
-var body=document.getElementById('fBody').value.trim();
-var link=document.getElementById('fLink').value.trim();
-var msg=document.getElementById('copyMsg');
-if(!name||!body){msg.textContent='업체·단체명과 홍보 내용을 먼저 적어 주세요.';return;}
-var text='[매일 로컬 소식 플랫폼 홍보물 게시 신청]\n업체·단체명: '+name+'\n담당자 연락처(비공개): '+(contact||'-')+'\n홍보 내용: '+body+(link?'\n링크: '+link:'');
-try{await navigator.clipboard.writeText(text);msg.textContent='복사했습니다. 카카오톡 신청 창에 붙여넣어 보내 주세요.';}
-catch(e){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');msg.textContent='복사했습니다. 카카오톡 신청 창에 붙여넣어 보내 주세요.';}catch(e2){msg.textContent='복사가 막혔습니다. 전화 0507-1311-5072로 알려 주세요.';}ta.remove();}
-});
-</script>
-</body></html>
+</script></body></html>
