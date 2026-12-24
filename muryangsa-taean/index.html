@@ -68,7 +68,9 @@ header.scrolled{background:rgba(250,247,239,.95);backdrop-filter:blur(10px);padd
 .vidgrid .tall video{aspect-ratio:9/16;max-height:560px;object-fit:cover}
 .vidgrid figcaption{color:#e8e2d2;font-size:.88rem;font-weight:700;padding:14px 18px}
 .vidgrid figcaption span{display:block;font-weight:400;color:#c9c2ae;font-size:.82rem;margin-top:2px}
-@media(max-width:820px){.vidgrid{grid-template-columns:1fr}.vidgrid .tall{max-width:340px;margin:0 auto;width:100%}}
+.vidgrid.equal{grid-template-columns:1fr 1fr;margin-top:18px}
+.vidsub{font-family:'Noto Serif KR',serif;font-size:1.25rem;color:#333a2e;margin:44px 0 4px}
+@media(max-width:820px){.vidgrid,.vidgrid.equal{grid-template-columns:1fr}.vidgrid .tall{max-width:340px;margin:0 auto;width:100%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,44,32,.42),rgba(38,44,32,.05) 42%,rgba(38,44,32,.76) 95%)}
 .hero-inner{position:relative;z-index:2;width:100%;padding:150px 22px 76px}
 .hero .loc{letter-spacing:.34em;font-size:.72rem;font-weight:700;color:#efe3c2}
@@ -165,12 +167,17 @@ footer .logo{color:#fff}footer p{color:#c9c2ae;font-size:.9rem;margin-top:10px;m
 </div></section>
 
 <section id="video"><div class="wrap">
-<div class="eyebrow">Video</div>
-<h2 class="title">영상으로 만나는 무량사</h2>
-<p class="lead">해안사구 곁 작은 절의 풍경부터 정산 스님의 차명상, 직접 볶아 내리는 커피 한 잔까지. 마음이 시끄러운 날, 영상으로 먼저 쉬어 가세요.</p>
+<div class="eyebrow">Reference Video</div>
+<h2 class="title">참고 영상</h2>
+<p class="lead">첫 화면 배경으로 흐르는 법당과 연못 풍경에 이어, 무량사 소개 영상과 육조단경 법문 영상을 참고 영상으로 정렬했습니다. 마음이 시끄러운 날, 영상으로 먼저 쉬어 가세요.</p>
 <div class="vidgrid">
 <figure class="wide"><video controls preload="none" playsinline poster="assets/promo-poster.jpg" aria-label="태안 무량사 소개 영상"><source src="assets/promo.mp4" type="video/mp4"></video><figcaption>태안 무량사 소개 영상<span>마음이 편안한 절, 커피 볶는 절 · 약 1분 41초</span></figcaption></figure>
 <figure class="tall"><video controls preload="none" playsinline poster="assets/promo-shorts-poster.jpg" aria-label="태안 무량사 짧은 소개 영상"><source src="assets/promo-shorts.mp4" type="video/mp4"></video><figcaption>짧게 보는 무량사<span>세로 영상 · 약 56초</span></figcaption></figure>
+</div>
+<h3 class="vidsub">육조단경 법문 영상</h3>
+<div class="vidgrid equal">
+<figure class="wide"><video controls preload="none" playsinline poster="assets/yukjo-dono-poster.jpg" aria-label="육조단경 돈오 법문 영상"><source src="assets/yukjo-dono.mp4" type="video/mp4"></video><figcaption>육조단경 · 돈오(頓悟)<span>인생은 한 생각에서 갈립니다 · 약 49초</span></figcaption></figure>
+<figure class="wide"><video controls preload="none" playsinline poster="assets/yukjo-jeonghye-poster.jpg" aria-label="육조단경 정혜일체 법문 영상"><source src="assets/yukjo-jeonghye.mp4" type="video/mp4"></video><figcaption>육조단경 · 정혜일체(定慧一體)<span>마음이 고요해야 바른 판단이 섭니다 · 약 46초</span></figcaption></figure>
 </div>
 </div></section>
 
