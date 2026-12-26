@@ -323,6 +323,19 @@ footer a{color:var(--gold)}
 @media(max-width:820px){.fortune-form{grid-template-columns:1fr 1fr}.fp-months{grid-template-columns:1fr 1fr}.fp-cats{grid-template-columns:1fr}}
 @media(max-width:480px){.fortune-form{grid-template-columns:1fr}}
 
+
+.char-count{float:right;color:var(--muted);font-size:13px;font-weight:400}
+.font-color-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.font-color-row button{width:36px;height:36px;border-radius:50%;border:3px solid #fffdf6;box-shadow:0 0 0 1px #d8cba6,0 2px 6px rgba(60,50,20,.18);cursor:pointer;padding:0}
+.font-color-row button.on{border-color:var(--green);transform:scale(1.14)}
+.font-color-custom{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--muted);font-size:14px}
+.font-color-custom input[type=color]{width:46px;height:36px;border:1px solid #d8cba6;border-radius:10px;background:#fffdf6;padding:3px;cursor:pointer}
+.tag .wish{font-size:var(--wfs,21px);overflow-wrap:anywhere}
+.card .wish{font-size:var(--wfs,25px);overflow-wrap:anywhere}
+.preview .tag .wish{font-size:var(--wfs,30px)}
+.hang-big .tag .wish{font-size:var(--wfs,38px)}
+.ov-mini .tag .wish{font-size:var(--wfs,17px)}
+@media(max-width:820px){.hang .tag .wish{font-size:calc(var(--wfs,21px)*.82)}}
 </style>
 </head>
 <body>
@@ -424,7 +437,7 @@ footer a{color:var(--gold)}
         <div class="field"><label for="fName">이름 *</label><input type="text" id="fName" maxlength="20" required placeholder="홍길동"></div>
         <div class="field"><label for="fRegion">지역 *</label><input type="text" id="fRegion" maxlength="30" required placeholder="예: 사천"></div>
       </div>
-      <div class="field"><label for="fWish">소원 *</label><textarea id="fWish" maxlength="60" required placeholder="2027년, 이루고 싶은 소원을 적어주세요 (60자 이내)"></textarea></div>
+      <div class="field"><label for="fWish">소원 * <span class="char-count" id="wishCharCount">0/100</span></label><textarea id="fWish" maxlength="100" required placeholder="2027년, 이루고 싶은 소원을 적어주세요 (100자 이내)"></textarea></div>
       <div class="grid2">
         <div class="field"><label>성별 *</label>
           <div class="radio-row">
@@ -440,6 +453,8 @@ footer a{color:var(--gold)}
         <div style="margin-top:10px"><button type="button" class="btn dark" id="randomBtn" style="padding:9px 20px;font-size:14px">🎲 랜덤 스티커</button></div>
       </div>
       <div class="field"><label>스티커 색상</label><div class="color-row" id="colorRow"></div></div>
+      <div class="field"><label>소원 글자 색상</label><div class="font-color-row" id="fontColorRow"></div>
+        <div class="font-color-custom"><input type="color" id="fontColorCustom" value="#22301f" aria-label="글자 색상 직접 고르기"><span>직접 고르기 · <b id="fontColorName">먹색 #22301f</b></span></div></div>
       <div class="field"><label>스티커 크기 (모두 무료)</label>
         <div class="radio-row">
           <label><input type="radio" name="size" value="소형"> 소형</label>
@@ -575,14 +590,17 @@ const EXAMPLES=[
 ["민준","아픈 곳 없이 씩씩하게"],["예린","꿈꾸던 카페 문 열기"],["건우","가족 여행, 남해 바다 다시 보기"],
 ["다은","마음의 짐 내려놓고 가볍게"],["시우","첫 월급으로 부모님 선물하기"],["채원","골목 상점가 모두 흥하길"],
 ["우진","2027년, 소원 하나는 꼭 이루기"]];
-let sel={sticker:"lotus",ico:"🪷",color:"gold",hex:"#d4af5a"},photoData=null,lastWish=null,ovTimer=null;
+const FONT_COLORS=[["먹색","#22301f"],["딥그린","#1c5c3a"],["주홍","#c0391f"],["남색","#1f3a6e"],["보라","#6b3fa0"],["갈색","#7a4a2b"],["분홍","#d14d7e"],["청록","#0f7a6d"],["황금","#a87f2e"],["자주","#8e2a4e"]];
+let sel={sticker:"lotus",ico:"🪷",color:"gold",hex:"#d4af5a",fontColor:"#22301f",fontColorName:"먹색"},photoData=null,lastWish=null,ovTimer=null;
+function wishFontPx(len,base){const r=len<=20?1:len<=40?.84:len<=60?.7:len<=80?.58:.48;return Math.max(11,Math.round(base*r))}
+function wishStyle(w,base){const c=w.fontColor||"#22301f";return `color:${c};--wfs:${wishFontPx((w.wish||"").length,base)}px;text-shadow:0 1px 0 rgba(255,250,240,.92),0 0 7px rgba(255,250,240,.8)`}
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function myWishes(){try{return JSON.parse(localStorage.getItem("boriamMyWishes")||"[]")}catch(e){return[]}}
 function saveMy(w){const a=myWishes();a.unshift(w);localStorage.setItem("boriamMyWishes",JSON.stringify(a.slice(0,50)))}
 function cheers(){try{return JSON.parse(localStorage.getItem("boriamCheers")||"{}")}catch(e){return{}}}
 function allWishes(){
-  const ex=EXAMPLES.map((e,i)=>({id:"ex"+i,name:e[0],wish:e[1],ico:STICKERS[i%20][1],hex:COLORS[i%10][1],example:true,hearts:(i*7)%23+3,date:"예시"}));
+  const ex=EXAMPLES.map((e,i)=>({id:"ex"+i,name:e[0],wish:e[1],ico:STICKERS[i%20][1],hex:COLORS[i%10][1],fontColor:FONT_COLORS[i%FONT_COLORS.length][1],example:true,hearts:(i*7)%23+3,date:"예시"}));
   return [...myWishes(),...ex];
 }
 /* tree hanging tags */
@@ -601,7 +619,7 @@ function renderTree(){
     d.style.setProperty("--sh",pos[i][2]+"px");d.style.setProperty("--amp",pos[i][3]+"deg");
     d.style.setProperty("--dur",pos[i][4]+"s");d.style.setProperty("--gd",(pos[i][0]/100*0.9)+"s");
     d.style.animationDelay=(-i*.7)+"s";d.style.zIndex=3+(i%3);
-    d.innerHTML=`<div class="string"></div><div class="tag" style="border-top-color:${w.hex}">${w.example?'<span class="ex">예시</span>':''}<div>${w.ico||"🪷"}</div><div class="wish">${esc(w.wish)}</div><div class="name">${esc(w.name)}</div></div>`;
+    d.innerHTML=`<div class="string"></div><div class="tag" style="border-top-color:${w.hex}">${w.example?'<span class="ex">예시</span>':''}<div>${w.ico||"🪷"}</div><div class="wish" style="${wishStyle(w,21)}">${esc(w.wish)}</div><div class="name">${esc(w.name)}</div></div>`;
     d.onclick=()=>{document.getElementById("wallSec").scrollIntoView({behavior:"smooth"})};
     scene.appendChild(d);
   });
@@ -636,7 +654,7 @@ function renderWall(){
   $("wishCount").textContent=allWishes().length;
   $("wall").innerHTML=list.map(w=>`<div class="card" id="card-${w.id}" style="border-top-color:${w.hex||"#d4af5a"}" ${w.photo&&w.photoPublic==="공개"?`style="background-image:linear-gradient(rgba(255,250,240,.86),rgba(255,250,240,.86)),url(${w.photo})"`:''}>
     ${w.example?'<span class="ex">예시</span>':''}<div class="ico">${w.ico||"🪷"}</div>
-    <div class="wish">${esc(w.wish)}</div><div class="name">${esc(w.name)} · ${esc(w.date||"")}</div>
+    <div class="wish" style="${wishStyle(w,25)}">${esc(w.wish)}</div><div class="name">${esc(w.name)} · ${esc(w.date||"")}</div>
     <button type="button" onclick="cheer('${w.id}')">🙏 함께 빌어요 ${w.hearts}</button></div>`).join("")||'<p style="grid-column:1/-1;text-align:center;color:var(--muted)">검색 결과가 없어요.</p>';
 }
 window.cheer=function(id){const ch=cheers();ch[id]=(ch[id]||0)+1;localStorage.setItem("boriamCheers",JSON.stringify(ch));renderWall()};
@@ -644,9 +662,17 @@ $("search").addEventListener("input",renderWall);$("sort").addEventListener("cha
 /* form pickers */
 $("stickerGrid").innerHTML=STICKERS.map(s=>`<button type="button" data-k="${s[0]}" data-i="${s[1]}" class="${s[0]==="lotus"?"on":""}">${s[1]}</button>`).join("");
 $("colorRow").innerHTML=COLORS.map(c=>`<button type="button" data-k="${c[0]}" data-h="${c[1]}" style="background:${c[1]}" class="${c[0]==="gold"?"on":""}" aria-label="${c[0]}"></button>`).join("");
+$("fontColorRow").innerHTML=FONT_COLORS.map(c=>`<button type="button" data-n="${c[0]}" data-h="${c[1]}" style="background:${c[1]}" class="${c[1]===sel.fontColor?"on":""}" title="${c[0]}" aria-label="글자 색상 ${c[0]}"></button>`).join("");
+function setFontColor(hex,name){sel.fontColor=hex;sel.fontColorName=name;$("fontColorCustom").value=hex;$("fontColorName").textContent=name+" "+hex;
+  document.querySelectorAll("#fontColorRow button").forEach(x=>x.classList.toggle("on",x.dataset.h===hex));updatePreview()}
+$("fontColorRow").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFontColor(b.dataset.h,b.dataset.n)});
+$("fontColorCustom").addEventListener("input",e=>setFontColor(e.target.value,"직접 고른 색"));
 function updatePreview(){
+  if($("fWish").value.length>100)$("fWish").value=$("fWish").value.slice(0,100);
   $("previewIco").textContent=sel.ico;$("previewTag").style.borderTopColor=sel.hex;
-  $("previewWish").textContent=$("fWish").value.trim()||"내 소원이 여기에";
+  const _wv=$("fWish").value;$("wishCharCount").textContent=_wv.length+"/100";
+  $("previewWish").textContent=_wv.trim()||"내 소원이 여기에";
+  $("previewWish").style.cssText=wishStyle({wish:_wv.trim()||"내 소원이 여기에",fontColor:sel.fontColor},30);
   $("previewName").textContent=$("fName").value.trim()||"이름";
   if(photoData){$("previewTag").style.backgroundImage=`linear-gradient(rgba(255,250,240,.82),rgba(255,250,240,.82)),url(${photoData})`;$("previewTag").style.backgroundSize="cover"}
   else $("previewTag").style.backgroundImage="";
@@ -673,7 +699,7 @@ function sparks(){const ov=$("overlay");for(let i=0;i<26;i++){const s=document.c
   s.style.setProperty("--sx",Math.cos(a)*d+"px");s.style.setProperty("--sy",Math.sin(a)*d*.7+"px");
   ov.appendChild(s);setTimeout(()=>s.remove(),1900)}}
 function showOverlay(w){
-  lastWish=w;$("ovIco").textContent=w.ico;$("ovWish").textContent=w.wish;$("ovName").textContent=w.name;
+  lastWish=w;$("ovIco").textContent=w.ico;$("ovWish").textContent=w.wish;$("ovWish").style.cssText=wishStyle(w,38);$("ovName").textContent=w.name;
   $("ovTag").style.borderTopColor=w.hex;
   if(w.photo&&w.photoPublic==="공개"){$("ovTag").style.backgroundImage=`linear-gradient(rgba(255,250,240,.85),rgba(255,250,240,.85)),url(${w.photo})`;$("ovTag").style.backgroundSize="cover"}else $("ovTag").style.backgroundImage="";
   const ov=$("overlay");ov.classList.remove("seq");ov.classList.add("show");document.body.style.overflow="hidden";
@@ -698,11 +724,11 @@ $("wishForm").addEventListener("submit",async e=>{
   const photoPublic=document.querySelector('input[name=photoPublic]:checked').value;
   if(!name||wish.length<2||!region||!contact||!gender||!$("fConsent").checked){$("formMsg").textContent="필수 항목과 개인정보 동의를 확인해 주세요.";return}
   const btn=$("submitBtn");btn.disabled=true;btn.textContent="소원 거는 중…";$("formMsg").textContent="";
-  const w={id:"my"+Date.now(),name,wish,ico:sel.ico,hex:sel.hex,photo:photoData,photoPublic,hearts:0,date:new Date().toLocaleDateString("ko-KR")};
+  const w={id:"my"+Date.now(),name,wish,ico:sel.ico,hex:sel.hex,fontColor:sel.fontColor,fontColorName:sel.fontColorName,photo:photoData,photoPublic,hearts:0,date:new Date().toLocaleDateString("ko-KR")};
   let mailed=false;
   try{
     const res=await fetch("https://formsubmit.co/ajax/basement01@naver.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({_subject:"[보리암 소원 신청] "+name,이름:name,소원:wish,성별:gender,연락처:contact,지역:region,스티커:sel.sticker+"/"+sel.color,크기:size,사진첨부:photoData?("있음("+photoPublic+")"):"없음",개인정보동의:"동의"})});
+      body:JSON.stringify({_subject:"[보리암 소원 신청] "+name,이름:name,소원:wish,성별:gender,연락처:contact,지역:region,스티커:sel.sticker+"/"+sel.color,글자색상:sel.fontColorName+" ("+sel.fontColor+")",크기:size,사진첨부:photoData?("있음("+photoPublic+")"):"없음",개인정보동의:"동의"})});
     const data=await res.json().catch(()=>({}));mailed=res.ok&&(data.success===true||data.success==="true");
   }catch(err){mailed=false}
   saveMy(w);showOverlay(w);
@@ -733,8 +759,11 @@ $("pdfBtn").onclick=()=>{
       x.fillStyle="#ffffff";x.strokeStyle="#e4d9bd";x.beginPath();x.roundRect(cx,cy,510,500,26);x.fill();x.stroke();
       x.fillStyle=w.hex||"#d4af5a";x.fillRect(cx,cy,510,16);
       x.font="64px serif";x.fillText(w.ico||"🪷",cx+255,cy+120);
-      x.fillStyle="#12261c";x.font="58px 'Nanum Brush Script',cursive";
-      wrap(x,w.wish,440).slice(0,4).forEach((ln,k)=>x.fillText(ln,cx+255,cy+215+k*66));
+      const _fs=w.wish.length<=25?58:w.wish.length<=50?46:w.wish.length<=75?38:32;
+      x.fillStyle=w.fontColor||"#12261c";x.font=_fs+"px 'Nanum Brush Script',cursive";
+      x.shadowColor="rgba(255,250,240,.9)";x.shadowBlur=4;
+      wrap(x,w.wish,440).slice(0,Math.max(3,Math.floor(235/(_fs*1.18)))).forEach((ln,k)=>x.fillText(ln,cx+255,cy+200+k*_fs*1.18));
+      x.shadowBlur=0;
       x.fillStyle="#6b7263";x.font="30px 'Gowun Batang',serif";
       x.fillText(w.name+" · "+(w.date||"")+(w.example?" · 예시":""),cx+255,cy+455)})});
     doc.addPage();doc.addImage(img,"JPEG",0,0,210,297);
