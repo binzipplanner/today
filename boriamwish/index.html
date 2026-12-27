@@ -344,6 +344,49 @@ footer a{color:var(--lime)}
  .skip,.sound-btn{min-height:48px;top:calc(12px + env(safe-area-inset-top))}
  footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
+
+/* 선착순·슬로건 */
+.first-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.first-badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:16px;padding:8px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(226,59,46,.4)}
+.slogan{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:clamp(18px,3.4vw,24px);color:#ffe9b8;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+/* 관리자 모드 */
+.admin-btn{margin-top:18px;background:transparent;color:var(--muted);border:1px solid rgba(245,239,224,.35);border-radius:999px;padding:9px 20px;font-family:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.admin-bar{position:fixed;top:0;left:0;right:0;z-index:120;background:#000;color:#fff;display:none;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;font-weight:700}
+.admin-bar.on{display:flex}
+.admin-bar button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-family:inherit;font-weight:700;cursor:pointer;min-height:44px}
+body.admin-on{padding-top:64px}
+.admin-panel{display:none;background:var(--surface);border:1px solid var(--lime);border-radius:20px;padding:22px;margin:0 0 26px}
+.admin-panel.on{display:block}
+.admin-panel h3{color:#fff;font-size:21px;margin-bottom:6px}
+.admin-panel p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.admin-form{display:grid;grid-template-columns:1fr 2fr auto auto;gap:10px;align-items:stretch}
+.admin-form input,.admin-form select{min-height:56px;background:#0b1512;color:var(--cream);border:1px solid rgba(212,175,90,.5);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;width:100%}
+.admin-form button{min-height:56px;background:var(--lime);color:#16240a;border:0;border-radius:14px;padding:12px 24px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.admin-msg{color:var(--lime);font-weight:700;margin-top:12px;min-height:24px}
+.admin-ctrls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.card .admin-ctrls button{margin-top:0;min-height:48px;padding:8px 16px;font-size:14.5px;background:rgba(11,21,18,.88)}
+.card .admin-ctrls button.del{background:var(--red)}
+.admin-login{position:fixed;inset:0;z-index:130;background:rgba(4,10,8,.78);display:none;align-items:center;justify-content:center;padding:20px}
+.admin-login.on{display:flex}
+.admin-login-box{background:var(--surface);border:1px solid rgba(212,175,90,.55);border-radius:22px;padding:28px 24px;width:min(400px,100%)}
+.admin-login-box h3{color:#fff;font-size:23px;margin-bottom:8px}
+.admin-login-box p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.admin-login-box input{width:100%;min-height:58px;background:#0b1512;color:var(--cream);border:1px solid rgba(212,175,90,.5);border-radius:14px;padding:14px 16px;font-family:inherit;font-size:18px;text-align:center;letter-spacing:.3em}
+.admin-login-err{display:none;color:#ff9d94;font-weight:700;margin-top:12px}
+.admin-login-err.on{display:block}
+.admin-login-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.admin-login-btns button{min-height:56px;border-radius:14px;border:0;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.admin-login-btns .go{background:var(--orange);color:#fff}
+.admin-login-btns .cancel{background:rgba(245,239,224,.14);color:var(--cream)}
+@media(max-width:640px){
+ .first-row{gap:9px;margin:10px 0 2px}
+ .first-badge{font-size:15px;padding:7px 15px}
+ .slogan{font-size:18px}
+ .admin-form{grid-template-columns:1fr}
+ .admin-panel{padding:18px 16px}
+ .card .admin-ctrls button{width:auto;flex:1 1 40%}
+}
+
 </style>
 </head>
 <body>
@@ -354,6 +397,7 @@ footer a{color:var(--lime)}
   <div class="wrap">
     <div>
       <h1>소원을 말해봐</h1>
+      <div class="first-row"><span class="first-badge">선착순 20명</span><span class="slogan">대한민국 최고의 기운을 받아가세요!</span></div>
       <p class="desc">소원을 적어 걸면 인쇄해 2027년 남해 보리암에서 함께 빌고 인증샷을 보내드립니다. 전액 무료입니다.</p>
       <div class="phrase">&ldquo;대한민국에서 기운 가장 좋은 곳 중 한 곳으로 박성준 역술가가 뽑은 그곳!&rdquo;</div>
       <div class="hero-cta" style="margin-top:22px">
@@ -447,6 +491,17 @@ footer a{color:var(--lime)}
       <input type="text" id="search" placeholder="소원·이름 검색" aria-label="소원·이름 검색">
       <select id="sort" aria-label="소원 정렬"><option value="new">최신순</option><option value="cheer">응원순</option><option value="random">랜덤</option></select>
       <button class="btn dark" id="pdfBtn" type="button">붙여진 소원 모두 PDF로 다운로드</button>
+    </div>
+    <div class="admin-panel" id="adminPanel">
+      <h3>관리자 직접 등록</h3>
+      <p>이름과 소원을 적어 바로 걸 수 있어요. 아래 전체 목록의 각 소원에서 위치 변경과 삭제를 할 수 있습니다. 변경 내용은 이 브라우저에 저장됩니다.</p>
+      <div class="admin-form">
+        <input type="text" id="adminName" maxlength="20" placeholder="이름" aria-label="관리자 등록 이름">
+        <input type="text" id="adminWish" maxlength="100" placeholder="소원 (100자 이내)" aria-label="관리자 등록 소원">
+        <select id="adminPos" aria-label="등록 위치"><option value="front">맨 앞에 걸기</option><option value="back">맨 뒤에 걸기</option></select>
+        <button type="button" id="adminAddBtn">등록하기</button>
+      </div>
+      <p class="admin-msg" id="adminMsg" aria-live="polite"></p>
     </div>
     <div class="wall" id="wall"></div>
   </div>
@@ -545,9 +600,25 @@ footer a{color:var(--lime)}
   <div class="serif">오늘의빈집연구소 · 최광운 로컬큐레이터</div>
   <p style="margin-top:10px">문의 <a href="tel:010-2345-5072">010-2345-5072</a> · <a href="https://open.kakao.com/o/sG8QoEug" target="_blank" rel="noopener">카카오톡 오픈채팅</a> · <a href="https://www.instagram.com/local_curator01" target="_blank" rel="noopener">인스타그램 @local_curator01</a></p>
   <p style="margin-top:14px;font-size:13px;opacity:.75">소원을 말해봐 · 남해 보리암 소셜 소원 프로젝트</p>
+  <button type="button" class="admin-btn" id="adminOpenBtn">관리자</button>
   </div>
 </footer>
 
+
+
+<div class="admin-bar" id="adminBar"><span>🛠 관리자 모드</span><button type="button" id="adminLogoutBtn">로그아웃</button></div>
+<div class="admin-login" id="adminLogin" role="dialog" aria-label="관리자 로그인">
+  <div class="admin-login-box">
+    <h3>관리자 로그인</h3>
+    <p>소원 위치 변경·삭제·직접 등록을 할 수 있습니다.</p>
+    <input type="password" id="adminPw" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" aria-label="관리자 비밀번호">
+    <p class="admin-login-err" id="adminLoginErr" role="alert"></p>
+    <div class="admin-login-btns">
+      <button type="button" class="cancel" id="adminCancelBtn">취소</button>
+      <button type="button" class="go" id="adminLoginBtn">들어가기</button>
+    </div>
+  </div>
+</div>
 
 <a class="sticky-cta" id="stickyCta" href="#apply">내 소원 걸기</a>
 
@@ -592,11 +663,24 @@ function wishStyle(w,base){const c=w.fontColor||"#22301f";return `color:${c};--w
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function myWishes(){try{return JSON.parse(localStorage.getItem("boriamMyWishes")||"[]")}catch(e){return[]}}
-function saveMy(w){const a=myWishes();a.unshift(w);localStorage.setItem("boriamMyWishes",JSON.stringify(a.slice(0,50)))}
+function adminWishes(){try{return JSON.parse(localStorage.getItem("boriamAdminWishes")||"[]")}catch(e){return[]}}
+function wishState(){try{const s=JSON.parse(localStorage.getItem("boriamWishState")||"{}");return{order:Array.isArray(s.order)?s.order:[],deleted:Array.isArray(s.deleted)?s.deleted:[]}}catch(e){return{order:[],deleted:[]}}}
+function saveWishState(s){try{localStorage.setItem("boriamWishState",JSON.stringify(s))}catch(e){}}
+function saveMy(w){const a=myWishes();a.unshift(w);localStorage.setItem("boriamMyWishes",JSON.stringify(a.slice(0,50)));
+  const s=wishState();s.order=[w.id,...s.order.filter(id=>id!==w.id)];s.deleted=s.deleted.filter(id=>id!==w.id);saveWishState(s)}
 function cheers(){try{return JSON.parse(localStorage.getItem("boriamCheers")||"{}")}catch(e){return{}}}
 function allWishes(){
   const ex=EXAMPLES.map((e,i)=>({id:"ex"+i,name:e[0],wish:e[1],ico:STICKERS[i%20][1],hex:COLORS[i%10][1],fontColor:FONT_COLORS[i%FONT_COLORS.length][1],example:true,hearts:0,date:"예시"}));
-  return [...myWishes(),...ex];
+  const s=wishState(),deleted=new Set(s.deleted);
+  const pool=[...myWishes(),...adminWishes(),...ex].filter(w=>!deleted.has(w.id));
+  const rank=new Map(s.order.map((id,i)=>[id,i]));
+  return pool.map((w,i)=>[w,i]).sort((a,b)=>{
+    const ra=rank.has(a[0].id)?rank.get(a[0].id):-1,rb=rank.has(b[0].id)?rank.get(b[0].id):-1;
+    if(ra>=0&&rb>=0)return ra-rb;
+    if(ra>=0)return -1;
+    if(rb>=0)return 1;
+    return a[1]-b[1];
+  }).map(p=>p[0]);
 }
 /* tree hanging tags */
 function renderTree(){
@@ -655,7 +739,13 @@ function renderWall(){
   $("wall").innerHTML=list.map(w=>`<div class="card" id="card-${w.id}" style="background:${w.hex||"#d4af5a"}" ${w.photo&&w.photoPublic==="공개"?`style="background-image:linear-gradient(rgba(255,250,240,.86),rgba(255,250,240,.86)),url(${w.photo})"`:''}>
     ${w.example?'<span class="ex">예시</span>':''}<div class="ico">${w.ico||"🪷"}</div>
     <div class="wish" style="${wishStyle(w,25)}">${esc(w.wish)}</div><div class="name">${esc(w.name)} · ${esc(w.date||"")}</div>
-    <button type="button" onclick="cheer('${w.id}')">🙏 함께 빌어요 ${w.hearts}</button></div>`).join("")||'<p style="grid-column:1/-1;text-align:center;color:var(--muted)">검색 결과가 없어요.</p>';
+    <button type="button" onclick="cheer('${w.id}')">🙏 함께 빌어요 ${w.hearts}</button>
+    ${adminMode?`<div class="admin-ctrls">
+      <button type="button" onclick="adminMove('${w.id}','front')">맨 앞</button>
+      <button type="button" onclick="adminMove('${w.id}','up')">앞으로</button>
+      <button type="button" onclick="adminMove('${w.id}','down')">뒤로</button>
+      <button type="button" class="del" onclick="adminDelete('${w.id}')">삭제</button>
+    </div>`:''}</div>`).join("")||'<p style="grid-column:1/-1;text-align:center;color:var(--muted)">검색 결과가 없어요.</p>';
 }
 window.cheer=function(id){const ch=cheers();ch[id]=(ch[id]||0)+1;localStorage.setItem("boriamCheers",JSON.stringify(ch));renderWall()};
 $("search").addEventListener("input",renderWall);$("sort").addEventListener("change",renderWall);
@@ -780,6 +870,104 @@ $("pdfBtn").onclick=()=>{
   }
   doc.save("남해보리암_소원스티커_"+ds+".pdf");
 };
+
+/* 관리자 모드 (정적 페이지: 해시 비교, 변경은 이 브라우저 localStorage에 저장) */
+let adminMode=false;
+const ADMIN_HASH="8d3b1da3488740f61d72910c72a0c282c364b4222c0b94e23ae3d9884a2b362f";
+async function sha256Hex(text){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function adminLockLeft(){
+  try{const until=parseInt(localStorage.getItem("boriamAdminLockUntil")||"0",10);
+  return Math.max(0,Math.ceil((until-Date.now())/1000))}catch(e){return 0}
+}
+function setAdminMode(on){
+  adminMode=on;
+  document.body.classList.toggle("admin-on",on);
+  $("adminBar").classList.toggle("on",on);
+  $("adminPanel").classList.toggle("on",on);
+  if(on){$("search").value="";$("sort").value="new"}
+  renderTree();renderWall();
+}
+$("adminOpenBtn").onclick=()=>{
+  if(adminMode){document.getElementById("wallSec").scrollIntoView({behavior:"smooth"});return}
+  $("adminLogin").classList.add("on");$("adminPw").value="";
+  const left=adminLockLeft(),err=$("adminLoginErr");
+  err.textContent=left>0?("비밀번호를 여러 번 틀려 "+Math.ceil(left/60)+"분 동안 잠겨 있어요."):"";
+  err.classList.toggle("on",left>0);
+  setTimeout(()=>$("adminPw").focus(),80);
+};
+$("adminCancelBtn").onclick=()=>$("adminLogin").classList.remove("on");
+$("adminLogin").addEventListener("click",e=>{if(e.target===$("adminLogin"))$("adminLogin").classList.remove("on")});
+async function adminTryLogin(){
+  const err=$("adminLoginErr"),left=adminLockLeft();
+  if(left>0){err.textContent="비밀번호를 여러 번 틀려 "+Math.ceil(left/60)+"분 동안 잠겨 있어요.";err.classList.add("on");return}
+  let ok=false;
+  try{ok=(await sha256Hex("boriam-admin-v1:"+$("adminPw").value))===ADMIN_HASH}catch(e){ok=false}
+  if(ok){
+    try{localStorage.removeItem("boriamAdminFails");localStorage.removeItem("boriamAdminLockUntil")}catch(e){}
+    $("adminLogin").classList.remove("on");$("adminPw").value="";
+    setAdminMode(true);
+    document.getElementById("wallSec").scrollIntoView({behavior:"smooth"});
+  }else{
+    let fails=0;
+    try{fails=parseInt(localStorage.getItem("boriamAdminFails")||"0",10)+1;
+      localStorage.setItem("boriamAdminFails",String(fails));
+      if(fails>=10){localStorage.setItem("boriamAdminLockUntil",String(Date.now()+10*60*1000));localStorage.removeItem("boriamAdminFails")}}catch(e){}
+    err.textContent=fails>=10?"비밀번호를 10번 틀려 10분 동안 잠겼어요.":"비밀번호가 맞지 않아요.";
+    err.classList.add("on");$("adminPw").value="";$("adminPw").focus();
+  }
+}
+$("adminLoginBtn").onclick=adminTryLogin;
+$("adminPw").addEventListener("keydown",e=>{if(e.key==="Enter")adminTryLogin()});
+$("adminLogoutBtn").onclick=()=>{setAdminMode(false);window.scrollTo({top:0,behavior:"smooth"})};
+window.adminMove=function(id,dir){
+  if(!adminMode)return;
+  const ids=allWishes().map(w=>w.id),i=ids.indexOf(id);
+  if(i<0)return;
+  ids.splice(i,1);
+  if(dir==="front")ids.unshift(id);
+  else if(dir==="up")ids.splice(Math.max(0,i-1),0,id);
+  else ids.splice(Math.min(ids.length,i+1),0,id);
+  const s=wishState();s.order=ids;saveWishState(s);
+  $("search").value="";$("sort").value="new";
+  renderTree();renderWall();
+  const el=$("card-"+id);
+  if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("highlight");setTimeout(()=>el.classList.remove("highlight"),1600)}
+};
+window.adminDelete=function(id){
+  if(!adminMode)return;
+  const w=allWishes().find(x=>x.id===id);
+  if(!w)return;
+  if(!confirm("이 소원을 삭제할까요?\n\n"+w.name+" · "+w.wish))return;
+  const s=wishState();
+  if(!s.deleted.includes(id))s.deleted.push(id);
+  s.order=s.order.filter(x=>x!==id);saveWishState(s);
+  try{localStorage.setItem("boriamMyWishes",JSON.stringify(myWishes().filter(x=>x.id!==id)))}catch(e){}
+  try{localStorage.setItem("boriamAdminWishes",JSON.stringify(adminWishes().filter(x=>x.id!==id)))}catch(e){}
+  renderTree();renderWall();
+};
+$("adminAddBtn").onclick=()=>{
+  if(!adminMode)return;
+  const name=$("adminName").value.trim(),wish=$("adminWish").value.trim(),msg=$("adminMsg");
+  if(!name||wish.length<2){msg.textContent="이름과 소원(두 글자 이상)을 적어주세요.";return}
+  const s0=STICKERS[Math.floor(Math.random()*20)],c0=COLORS[Math.floor(Math.random()*10)];
+  const w={id:"admin"+Date.now(),name,wish:wish.slice(0,100),ico:s0[1],hex:c0[1],fontColor:"",hearts:0,date:new Date().toLocaleDateString("ko-KR")};
+  const a=adminWishes();a.unshift(w);
+  try{localStorage.setItem("boriamAdminWishes",JSON.stringify(a.slice(0,50)))}catch(e){}
+  const s=wishState();s.deleted=s.deleted.filter(id=>id!==w.id);
+  const ids=allWishes().map(x=>x.id).filter(id=>id!==w.id);
+  if($("adminPos").value==="front")ids.unshift(w.id);else ids.push(w.id);
+  s.order=ids;saveWishState(s);
+  $("adminName").value="";$("adminWish").value="";
+  msg.textContent="등록했어요. "+($("adminPos").value==="front"?"맨 앞":"맨 뒤")+"에 걸렸습니다.";
+  $("search").value="";$("sort").value="new";
+  renderTree();renderWall();
+  const el=$("card-"+w.id);
+  if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("highlight");setTimeout(()=>el.classList.remove("highlight"),2000)}
+};
+
 renderTree();renderWall();updatePreview();
 let _treeMobile=window.matchMedia("(max-width:640px)").matches;
 window.addEventListener("resize",()=>{const m=window.matchMedia("(max-width:640px)").matches;if(m!==_treeMobile){_treeMobile=m;renderTree()}},{passive:true});
